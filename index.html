@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOST STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff;padding-bottom:80px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:#0f0f0f;z-index:10}
+.logo{display:flex;align-items:center;gap:8px}
+.gs{width:38px;height:38px;background:#00c853;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff}
+.logo b{font-size:18px}
+.icons{display:flex;gap:16px;font-size:20px;cursor:pointer}
+.pills{display:flex;gap:10px;padding:10px 16px;overflow-x:auto}
+.pill{background:#262626;padding:8px 16px;border-radius:20px;white-space:nowrap;font-size:14px;cursor:pointer}
+.pill.active{background:#333;border:1px solid #555}
+.banner{margin:10px 16px;background:linear-gradient(90deg,#ff2d78,#7b2dff);border-radius:16px;padding:18px}
+.banner small{background:#ff4081;padding:4px 8px;border-radius:12px;font-size:11px}
+.banner h3{margin:10px 0 6px;font-size:20px}
+.banner p{font-size:13px;opacity:.9}
+.search{margin:10px 16px;background:#262626;padding:12px;border-radius:25px;display:flex;gap:10px}
+.search input{background:transparent;border:none;outline:none;color:#fff;width:100%}
+.section{padding:14px 16px 4px;display:flex;justify-content:space-between}
+.app{display:flex;gap:12px;padding:12px 16px;align-items:center;cursor:pointer}
+.app img{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.app-info{flex:1}
+.app-info b{font-size:15px}
+.app-info p{font-size:12px;color:#aaa;margin:2px 0}
+.badge{font-size:11px;background:#222;padding:2px 6px;border-radius:6px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#161616;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333}
+nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer}
+nav div.active{color:#4da3ff}
+#adminPanel,#detail{display:none;position:fixed;inset:0;background:#0f0f0f;overflow-y:auto;padding:16px;z-index:20}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#262626;border:none;border-radius:10px;color:#fff}
+button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
+.card{background:#1c1c1c;padding:14px;border-radius:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><div class="gs">GS</div><b>GHOST STORE</b></div>
+<div class="icons"><span>🔔</span><span onclick="openAdmin()">👤</span></div>
+</header>
+<div class="pills" id="cats"></div>
+<div class="search"><span>🔍</span><input id="searchInput" placeholder="Search apps..." oninput="render()"></div>
+<div class="banner"><small>Ends on 25/12/2026</small><h3>Celebrate Christmas on TikTok!</h3><p>Top apps this week in GHOST STORE</p></div>
+<div class="section"><h3>Sponsored • Suggested for you</h3><span>→</span></div>
+<div id="list1"></div>
+<div class="section"><h3>Recommended for you</h3><span>→</span></div>
+<div id="list2"></div>
+<nav>
+<div>🎮<br>Games</div>
+<div class="active">📱<br>Apps</div>
+<div onclick="document.getElementById('searchInput').focus()">🔍<br>Search</div>
+<div onclick="openAdmin()">👤<br>You</div>
+</nav>
+<div id="detail">
+<button onclick="document.getElementById('detail').style.display='none'" style="background:#333">← Back</button>
+<div id="detailContent"></div>
+</div>
+<div id="adminPanel">
+<h2>👻 GHOST STORE Admin</h2>
+<p style="font-size:12px;color:#aaa">Owner only • ghostotis348@gmail.com</p>
+<div id="loginBox" class="card">
+<h3>Admin Login</h3>
+<input id="adminEmail" placeholder="Admin Email">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login as Admin</button>
+<button onclick="closeAdmin()" style="background:#333">Close</button>
+</div>
+<div id="dash" style="display:none">
+<div class="card"><h3>Dashboard</h3><p id="stats"></p></div>
+<div class="card">
+<h3>+ Add New App</h3>
+<input id="aName" placeholder="App Name">
+<select id="aCat"><option>Social</option><option>Games</option><option>Video</option><option>Music</option><option>Tools</option><option>Editing</option><option>Finance</option><option>Communication</option><option>Education</option></select>
+<input id="aDesc" placeholder="Description">
+<input id="aIcon" placeholder="Icon Image URL">
+<input id="aRating" placeholder="Rating e.g 4.4">
+<input id="aSize" placeholder="Size e.g 201 MB">
+<input id="aLink" placeholder="Play Store Link">
+<select id="aSection"><option value="suggested">Suggested for you</option><option value="recommended">Recommended for you</option></select>
+<button onclick="addApp()">Publish App</button>
+</div>
+<div id="adminList"></div>
+<button onclick="logout()" style="background:#ff3b30">Logout</button>
+<button onclick="closeAdmin()" style="background:#333">Close</button>
+</div>
+</div>
+<script>
+let categories=["Top charts","Children","Categories","All","Games","Social","Video","Music","Tools","Editing"];
+let activeCat="All";
+let apps=JSON.parse(localStorage.getItem('ghostApps')||'null')||[
+{name:"TikTok",cat:"Social",desc:"Short videos, trends and creators",rating:"4.4",size:"201 MB",icon:"https://via.placeholder.com/100/FF2D78/fff?text=T",link:"https://play.google.com/store/search?q=tiktok",section:"suggested"},
+{name:"WhatsApp Messenger",cat:"Communication",desc:"Chat, calls and groups",rating:"4.5",size:"72 MB",icon:"https://via.placeholder.com/100/25D366/fff?text=W",link:"https://play.google.com/store/search?q=whatsapp",section:"suggested"},
+{name:"Facebook",cat:"Social",desc:"Connect with friends",rating:"4.2",size:"89 MB",icon:"https://via.placeholder.com/100/1877F2/fff?text=F",link:"https://play.google.com/store/search?q=facebook",section:"recommended"},
+{name:"Telegram",cat:"Communication",desc:"Fast and secure messaging",rating:"4.3",size:"65 MB",icon:"https://via.placeholder.com/100/229ED9/fff?text=T",link:"https://play.google.com/store/search?q=telegram",section:"recommended"},
+{name:"CapCut",cat:"Editing",desc:"Video editor",rating:"4.4",size:"280 MB",icon:"https://via.placeholder.com/100/000/fff?text=C",link:"https://play.google.com/store/search?q=capcut",section:"recommended"},
+];
+function save(){localStorage.setItem('ghostApps',JSON.stringify(apps))}
+function renderCats(){document.getElementById('cats').innerHTML=categories.map(c=>`<div class="pill ${activeCat===c?'active':''}" onclick="activeCat='${c}';render();renderCats()">${c}</div>`).join('')}
+function appHTML(a,i){return `<div class="app" onclick="openDetail(${i})"><img src="${a.icon}"><div class="app-info"><b>${a.name}</b><p>${a.cat} • Lifestyle</p><p><span class="badge">★ ${a.rating}</span> <span class="badge">${a.size}</span></p></div><span>›</span></div>`}
+function render(){let q=document.getElementById('searchInput').value.toLowerCase();let f=apps.filter(a=>(activeCat==='All'||activeCat==='Top charts'||activeCat==='Children'||activeCat==='Categories'||a.cat===activeCat)&&a.name.toLowerCase().includes(q));document.getElementById('list1').innerHTML=f.filter(a=>a.section==='suggested').map(a=>appHTML(a,apps.indexOf(a))).join('');document.getElementById('list2').innerHTML=f.filter(a=>a.section==='recommended').map(a=>appHTML(a,apps.indexOf(a))).join('')}
+function openDetail(i){let a=apps[i];document.getElementById('detailContent').innerHTML=`<img src="${a.icon}" style="width:90px;height:90px;border-radius:20px"><h2 style="margin-top:10px">${a.name}</h2><p style="color:#aaa">${a.cat}</p><p style="margin:12px 0">${a.desc}</p><p>★ ${a.rating} • ${a.size}</p><a href="${a.link}" target="_blank"><button>GET ON PLAY STORE</button></a>`;document.getElementById('detail').style.display='block'}
+function openAdmin(){document.getElementById('adminPanel').style.display='block';checkLogin()}
+function closeAdmin(){document.getElementById('adminPanel').style.display='none'}
+function checkLogin(){if(localStorage.getItem('ghostAdmin')==='yes'){document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';renderAdmin()}}
+function adminLogin(){let e=document.getElementById('adminEmail').value.trim();let p=document.getElementById('adminPass').value;if(e!=='ghostotis348@gmail.com'){alert('Wrong admin email');return}let s=localStorage.getItem('ghostPass');if(!s){localStorage.setItem('ghostPass',p);localStorage.setItem('ghostAdmin','yes');alert('Password saved! Logged in.');checkLogin();return}if(p!==s){alert('Wrong password');return}localStorage.setItem('ghostAdmin','yes');checkLogin()}
+function logout(){localStorage.removeItem('ghostAdmin');location.reload()}
+function addApp(){let a={name:document.getElementById('aName').value,cat:document.getElementById('aCat').value,desc:document.getElementById('aDesc').value,icon:document.getElementById('aIcon').value||'https://via.placeholder.com/100/00C853/fff?text=GS',rating:document.getElementById('aRating').value||'4.5',size:document.getElementById('aSize').value||'50 MB',link:document.getElementById('aLink').value||'#',section:document.getElementById('aSection').value};if(!a.name){alert('Enter app name');return}apps.unshift(a);save();render();renderAdmin();alert('App Published!')}
+function renderAdmin(){document.getElementById('stats').innerText=`Total Apps: ${apps.length}`;document.getElementById('adminList').innerHTML=apps.map((a,i)=>`<div class="card"><b>${a.name}</b> - ${a.cat}<br><button onclick="deleteApp(${i})" style="background:#ff3b30">Delete</button></div>`).join('')}
+function deleteApp(i){if(confirm('Delete this app?')){apps.splice(i,1);save();render();renderAdmin()}}
+renderCats();render();
+</script>
+</body>
+  </html>
