@@ -84,6 +84,8 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 .theme-opt.active{background:#00c853;color:#fff;border-color:#00c853}
 .share-row{display:flex;gap:8px;margin-top:10px}
 .share-row button{margin:0;font-size:13px;padding:10px 6px}
+.install-banner{background:#00c853;color:#fff;margin:10px 16px;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.install-banner button{width:auto;background:#fff;color:#00c853;margin:0;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -97,6 +99,14 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 <span onclick="showFavorites()" style="position:relative">❤️<span id="favCount" style="position:absolute;top:-8px;right:-8px;background:#ff2d55;font-size:10px;padding:2px 5px;border-radius:10px;display:none">0</span></span>
 <span onclick="openUser()">👤</span></div>
 </header>
+
+<!-- INSTALL BANNER - NEW -->
+<div id="installBanner" class="install-banner" style="display:none">
+<div><b>⬇️ Install GHOST STORE</b><br><small>Get it on your Home Screen - Works offline!</small></div>
+<button onclick="installApp()">Install</button>
+</div>
+<button id="installBtn" onclick="installApp()" style="display:none;margin:10px 16px">⬇️ INSTALL GHOST STORE APP</button>
+
 <div id="welcomeBox" class="userTop" style="margin:10px 16px;display:none"><span>👋</span><span id="welcomeText"></span><button onclick="userLogout()" style="width:auto;padding:6px 12px;background:#ff3b30;margin:0">Logout</button></div>
 <div class="card" id="notifPrompt" style="margin:10px 16px;display:none">
 <b>🔔 Turn on Notifications?</b><p style="font-size:12px;color:var(--muted);margin:4px 0">Get alert when Admin adds a new app!</p>
@@ -124,7 +134,7 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 <div id="adminPanel"><h2>👻 GHOST STORE Admin</h2><p style="font-size:12px;color:var(--muted)">Owner only • 2 Admins</p><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div><div id="loginBox" class="card"><h3>Admin Login</h3><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><button onclick="closeAdmin()" style="background:#333">Close</button></div><div id="dash" style="display:none"><div class="card"><h3>Dashboard</h3><p id="stats"></p><p id="userStats"></p><p id="totalDownloadsStat"></p><p id="totalFavsStat"></p><p id="totalRatingsStat"></p><p id="totalReviewsStat"></p></div><div class="card"><h3>+ Add New App</h3><input id="aName" placeholder="App Name"><select id="aCat"><option>Social</option><option>Games</option><option>Video</option><option>Music</option><option>Tools</option><option>Editing</option><option>Finance</option><option>Communication</option><option>Education</option><option>Children</option></select><input id="aDesc" placeholder="Description"><input id="aIcon" placeholder="Icon Image URL"><label style="font-size:12px;color:var(--muted)">⭐ Admin Rating (1 to 5)</label><input id="aRating" placeholder="Admin Rating e.g 4.5" type="number" min="1" max="5" step="0.1"><input id="aSize" placeholder="Size e.g 201 MB"><input id="aLink" placeholder="Google Drive Link"><label style="font-size:12px;color:var(--muted)">📸 Screenshots (up to 4)</label><input id="aShot1" placeholder="Screenshot 1 - Image URL"><input id="aShot2" placeholder="Screenshot 2 - Image URL"><input id="aShot3" placeholder="Screenshot 3 - Image URL"><input id="aShot4" placeholder="Screenshot 4 - Image URL"><label style="font-size:12px;color:var(--muted)">🔔 Notification Message</label><input id="aNotifMsg" placeholder="e.g 🔥 NEW! CapCut Pro is here!"><label style="font-size:12px"><input type="checkbox" id="aNotify" checked style="width:auto"> Send notification to all users</label><select id="aSection"><option value="suggested">Suggested for you</option><option value="recommended">Recommended for you</option></select><button onclick="addApp()">Publish App + Notify Users 🔔</button></div><div class="card"><h3>📢 Send Custom Notification</h3><input id="customNotifTitle" placeholder="Title e.g 🎉 Christmas Sale!"><input id="customNotifMsg" placeholder="Message e.g All apps free today!"><button onclick="sendCustomNotif()">Send to All Users 📢</button></div><div id="adminList"></div><div class="card"><h3>💬 All Reviews - Admin Can Delete</h3><div id="adminReviews"></div></div><button onclick="logout()" style="background:#ff3b30">Logout</button><button onclick="closeAdmin()" style="background:#333">Close</button></div></div>
 
 <script>
-// --- ADMINS - ADD MORE HERE ---
+// --- ADMINS ---
 const ADMINS=[
 {email:"ghostotis348@gmail.com",pass:"Kampala256@"},
 {email:"quraishmino927@gmail.com",pass:"1234qw@#"}
@@ -132,6 +142,26 @@ const ADMINS=[
 const ADMIN_EMAIL=ADMINS[0].email;
 function isAdminEmail(e){return ADMINS.some(a=>a.email===e.toLowerCase())}
 function checkAdminLogin(e,p){return ADMINS.some(a=>a.email===e.toLowerCase()&&a.pass===p)}
+// --- INSTALL APP - PWA ---
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBtn');if(b)b.style.display='block';let banner=document.getElementById('installBanner');if(banner)banner.style.display='flex';});
+window.addEventListener('appinstalled',()=>{let b=document.getElementById('installBtn');if(b)b.style.display='none';let banner=document.getElementById('installBanner');if(banner)banner.style.display='none';});
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice)=>{
+      if(choice.outcome==='accepted'){alert('Thanks! GHOST STORE Installed 👻')}
+      deferredPrompt=null;
+      document.getElementById('installBtn').style.display='none';
+      document.getElementById('installBanner').style.display='none';
+    });
+  } else {
+    // Show install button anyway after 2 seconds if Chrome hasn't fired yet
+    alert('To install:\n\n1. Tap ⋮ (3 dots) in Chrome\n2. Tap "Add to Home Screen"\n3. Tap "Install"\n\nIf you dont see it, make sure you opened the https:// link in Chrome, not WhatsApp.');
+  }
+}
+// Show install button after 3 sec even if prompt not fired - so user always sees it
+setTimeout(()=>{if(!window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBtn');if(b)b.style.display='block';let banner=document.getElementById('installBanner');if(banner)banner.style.display='flex';}},3000);
 let categories=["All","Top charts","Games","Social","Video","Music","Tools","Editing","Finance","Communication","Education","Children","Categories"];
 let activeCat="All",showOnlyFavs=false,currentSort='new',catPageSort='top',catPageFilter='All',lastToastApp=null;
 let apps=JSON.parse(localStorage.getItem('ghostApps')||'null')||[
@@ -246,4 +276,4 @@ if(window.matchMedia)window.matchMedia('(prefers-color-scheme: light)').addEvent
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script>
 </body>
-</html>
+  </html>
