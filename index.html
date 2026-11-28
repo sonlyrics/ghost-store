@@ -7,19 +7,15 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#00c853">
 <style>
-:root{
---bg:#0f0f0f; --card:#1c1c1c; --card2:#262626; --text:#fff; --muted:#aaa; --border:#333; --header:#0f0f0f; --nav:#161616; --input:#262626; --badge:#222;
-}
-body.light{
---bg:#f5f5f5; --card:#ffffff; --card2:#eeeeee; --text:#111111; --muted:#666666; --border:#dddddd; --header:#ffffff; --nav:#ffffff; --input:#eeeeee; --badge:#e0e0e0;
-}
+:root{--bg:#0f0f0f;--card:#1c1c1c;--card2:#262626;--text:#fff;--muted:#aaa;--border:#333;--header:#0f0f0f;--nav:#161616;--input:#262626;--badge:#222}
+body.light{--bg:#f5f5f5;--card:#ffffff;--card2:#eeeeee;--text:#111;--muted:#666;--border:#ddd;--header:#fff;--nav:#fff;--input:#eee;--badge:#e0e0e0}
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--text);padding-bottom:80px;transition:background .3s,color .3s}
+body{background:var(--bg);color:var(--text);padding-bottom:80px;transition:.3s}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--header);z-index:10;border-bottom:1px solid var(--border)}
 .logo{display:flex;align-items:center;gap:8px}
 .gs{width:38px;height:38px;background:#00c853;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff}
 .logo b{font-size:18px}
-.icons{display:flex;gap:14px;font-size:20px;cursor:pointer;align-items:center}
+.icons{display:flex;gap:12px;font-size:20px;cursor:pointer;align-items:center}
 .theme-btn{width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--border)}
 .pills{display:flex;gap:10px;padding:10px 16px;overflow-x:auto}
 .pill{background:var(--card2);padding:8px 16px;border-radius:20px;white-space:nowrap;font-size:14px;cursor:pointer;color:var(--text);border:1px solid var(--border)}
@@ -31,7 +27,6 @@ body.light .pill.active{background:#111;color:#fff}
 .banner p{font-size:13px;opacity:.9}
 .search{margin:10px 16px;background:var(--card2);padding:12px;border-radius:25px;display:flex;gap:10px;border:1px solid var(--border)}
 .search input{background:transparent;border:none;outline:none;color:var(--text);width:100%}
-.search input::placeholder{color:var(--muted)}
 .recent{padding:0 16px;display:flex;gap:8px;overflow-x:auto;flex-wrap:wrap}
 .recent span{background:var(--card);border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-size:12px;cursor:pointer;color:var(--text)}
 .section{padding:14px 16px 4px;display:flex;justify-content:space-between;align-items:center}
@@ -44,21 +39,18 @@ body.light .pill.active{background:#111;color:#fff}
 .heart{font-size:22px;cursor:pointer;padding:6px}
 .heart.fav{color:#ff2d55}
 .stars{font-size:26px;cursor:pointer;letter-spacing:4px}
-.stars span{cursor:pointer}
 .stars span.on{color:#FFC107}
 .stars span.off{color:#555}
 body.light .stars span.off{color:#ccc}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid var(--border)}
 nav div{text-align:center;font-size:12px;color:var(--muted);cursor:pointer}
 nav div.active{color:#4da3ff}
-body.light nav div.active{color:#007bff}
 #adminPanel,#detail,#userPanel,#viewer,#catPage,#notifPanel{display:none;position:fixed;inset:0;background:var(--bg);overflow-y:auto;padding:16px;z-index:20;color:var(--text)}
 #viewer{background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:50}
 #viewer img{max-width:95%;max-height:85%;border-radius:12px}
 #toast{position:fixed;top:70px;left:12px;right:12px;background:var(--card);border:1px solid #00c853;border-radius:14px;padding:12px;display:none;z-index:100;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);color:var(--text)}
 #toast img{width:44px;height:44px;border-radius:10px;object-fit:cover}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;background:var(--input);border:1px solid var(--border);border-radius:10px;color:var(--text)}
-input::placeholder,textarea::placeholder{color:var(--muted)}
 button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
 .card{background:var(--card);padding:14px;border-radius:14px;margin:10px 0;border:1px solid var(--border)}
 .userTop{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid var(--border)}
@@ -76,7 +68,6 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 .shots img{width:150px;height:280px;object-fit:cover;border-radius:14px;scroll-snap-align:start;cursor:pointer;border:1px solid var(--border);flex-shrink:0}
 .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .cat-card{background:var(--card);padding:18px 12px;border-radius:16px;text-align:center;cursor:pointer;border:1px solid var(--border)}
-.cat-card b{font-size:15px}
 .cat-card p{font-size:12px;color:var(--muted);margin-top:4px}
 .rank{font-size:22px;font-weight:900;width:28px;text-align:center;color:#FFC107}
 .top-badge{background:#FFC107;color:#000;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:bold}
@@ -85,767 +76,175 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 .sort-btn.active{background:#00c853;border-color:#00c853;color:#fff}
 .notif{border-left:3px solid #00c853}
 .notif.unread{background:var(--card2);border-left-color:#ff2d55}
-.notif.new{background:#1e2a22}
-body.light .notif.new{background:#e8f5e9}
 .toggle{width:50px;height:26px;background:#333;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
 .toggle.on{background:#00c853}
 .toggle:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
 .toggle.on:after{left:27px}
-.theme-card{display:flex;justify-content:space-between;align-items:center}
 .theme-opt{padding:8px 14px;border-radius:20px;border:1px solid var(--border);cursor:pointer;font-size:13px;background:var(--card2);color:var(--text)}
 .theme-opt.active{background:#00c853;color:#fff;border-color:#00c853}
+.share-row{display:flex;gap:8px;margin-top:10px}
+.share-row button{margin:0;font-size:13px;padding:10px 6px}
 </style>
 </head>
 <body>
 <div id="toast" onclick="openNotifFromToast()"><img id="toastImg" src=""><div style="flex:1"><b id="toastTitle" style="font-size:14px"></b><br><small id="toastSub" style="color:var(--muted)"></small></div><span>›</span></div>
-
 <header>
 <div class="logo"><div class="gs">GS</div><b>GHOST STORE</b></div>
 <div class="icons">
-<span class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light">🌙</span>
+<span class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</span>
+<span onclick="shareStore()" title="Share Store">📤</span>
 <span onclick="openNotif()" style="position:relative">🔔<span id="notifCount" style="position:absolute;top:-8px;right:-8px;background:#ff3b30;font-size:10px;padding:2px 5px;border-radius:10px;display:none">0</span></span>
 <span onclick="showFavorites()" style="position:relative">❤️<span id="favCount" style="position:absolute;top:-8px;right:-8px;background:#ff2d55;font-size:10px;padding:2px 5px;border-radius:10px;display:none">0</span></span>
 <span onclick="openUser()">👤</span></div>
 </header>
 <div id="welcomeBox" class="userTop" style="margin:10px 16px;display:none"><span>👋</span><span id="welcomeText"></span><button onclick="userLogout()" style="width:auto;padding:6px 12px;background:#ff3b30;margin:0">Logout</button></div>
-
 <div class="card" id="notifPrompt" style="margin:10px 16px;display:none">
 <b>🔔 Turn on Notifications?</b><p style="font-size:12px;color:var(--muted);margin:4px 0">Get alert when Admin adds a new app!</p>
 <div style="display:flex;gap:8px"><button onclick="enableNotif()" style="margin:0">Enable 🔔</button><button onclick="dismissNotifPrompt()" style="margin:0;background:#333">Later</button></div>
 </div>
-
 <div class="pills" id="cats"></div>
-<div id="topChartsBox">
-<div class="section"><h3>🏆 Top Charts</h3><span onclick="openTopCharts()" style="color:#4da3ff;font-size:12px;cursor:pointer">See All →</span></div>
-<div id="topList"></div>
-</div>
+<div id="topChartsBox"><div class="section"><h3>🏆 Top Charts</h3><span onclick="openTopCharts()" style="color:#4da3ff;font-size:12px;cursor:pointer">See All →</span></div><div id="topList"></div></div>
 <div class="search"><span>🔍</span><input id="searchInput" placeholder="Search apps..." oninput="onSearch()" onkeydown="if(event.key==='Enter') saveSearch()"></div>
 <div class="recent" id="recentBox"></div>
-<div id="favSection" style="display:none">
-<div class="section"><h3>❤️ Your Favorites</h3><span onclick="showAll()" style="color:#4da3ff;font-size:12px;cursor:pointer">Show All</span></div>
-<div id="favList" style="padding:0 16px"></div>
-</div>
-<div id="downloadsSection" style="display:none">
-<div class="section"><h3>📥 Your Downloads</h3><span onclick="clearDownloads()" style="color:#ff3b30;font-size:12px;cursor:pointer">Clear</span></div>
-<div id="downloadsList" style="padding:0 16px"></div>
-</div>
+<div id="favSection" style="display:none"><div class="section"><h3>❤️ Your Favorites</h3><span onclick="showAll()" style="color:#4da3ff;font-size:12px;cursor:pointer">Show All</span></div><div id="favList" style="padding:0 16px"></div></div>
+<div id="downloadsSection" style="display:none"><div class="section"><h3>📥 Your Downloads</h3><span onclick="clearDownloads()" style="color:#ff3b30;font-size:12px;cursor:pointer">Clear</span></div><div id="downloadsList" style="padding:0 16px"></div></div>
 <div id="browseTitle" class="section"><h3 id="browseTitleText">Browse Apps</h3><span id="browseCount" style="font-size:12px;color:var(--muted)"></span></div>
-<div class="sort-row" style="padding:0 16px">
-<span class="sort-btn active" id="sortNew" onclick="setSort('new')">🆕 Newest</span>
-<span class="sort-btn" id="sortTop" onclick="setSort('top')">🏆 Top Rated</span>
-<span class="sort-btn" id="sortName" onclick="setSort('name')">🔤 A-Z</span>
-<span class="sort-btn" id="sortMost" onclick="setSort('most')">💬 Most Reviewed</span>
-</div>
+<div class="sort-row" style="padding:0 16px"><span class="sort-btn active" id="sortNew" onclick="setSort('new')">🆕 Newest</span><span class="sort-btn" id="sortTop" onclick="setSort('top')">🏆 Top Rated</span><span class="sort-btn" id="sortName" onclick="setSort('name')">🔤 A-Z</span><span class="sort-btn" id="sortMost" onclick="setSort('most')">💬 Most Reviewed</span></div>
 <div class="banner"><small>Ends on 25/12/2026</small><h3>Celebrate Christmas on TikTok!</h3><p>Top apps this week in GHOST STORE</p></div>
-<div class="section"><h3>Sponsored • Suggested for you</h3><span>→</span></div>
-<div id="list1"></div>
-<div class="section"><h3>Recommended for you</h3><span>→</span></div>
-<div id="list2"></div>
-<div class="section"><h3>📂 Browse by Category</h3></div>
-<div id="catGridHome" style="padding:0 16px" class="cat-grid"></div>
-
-<div class="card" style="margin:16px">
-<div class="theme-card"><div><b>🎨 Appearance</b><br><small style="color:var(--muted)">Choose Dark or Light mode</small></div><div style="display:flex;gap:6px"><span class="theme-opt active" id="optDark" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" id="optLight" onclick="setTheme('light')">☀️ Light</span><span class="theme-opt" id="optAuto" onclick="setTheme('auto')">🔄 Auto</span></div></div>
-</div>
-
-<nav>
-<div onclick="openTopCharts()">🏆<br>Top Charts</div>
-<div class="active">📱<br>Apps</div>
-<div onclick="document.getElementById('searchInput').focus();window.scrollTo(0,100)">🔍<br>Search</div>
-<div onclick="openCatPage()">📂<br>Categories</div>
-<div onclick="openUser()">👤<br>You</div>
-</nav>
-
-<div id="detail">
-<button onclick="document.getElementById('detail').style.display='none'" style="background:#333">← Back</button>
-<div id="detailContent"></div>
-</div>
+<div class="section"><h3>Sponsored • Suggested for you</h3><span>→</span></div><div id="list1"></div>
+<div class="section"><h3>Recommended for you</h3><span>→</span></div><div id="list2"></div>
+<div class="section"><h3>📂 Browse by Category</h3></div><div id="catGridHome" style="padding:0 16px" class="cat-grid"></div>
+<div class="card" style="margin:16px"><div style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b><br><small style="color:var(--muted)">Dark or Light mode</small></div><div style="display:flex;gap:6px"><span class="theme-opt active" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span><span class="theme-opt" onclick="setTheme('auto')">🔄 Auto</span></div></div></div>
+<nav><div onclick="openTopCharts()">🏆<br>Top Charts</div><div class="active">📱<br>Apps</div><div onclick="document.getElementById('searchInput').focus();window.scrollTo(0,100)">🔍<br>Search</div><div onclick="openCatPage()">📂<br>Categories</div><div onclick="openUser()">👤<br>You</div></nav>
+<div id="detail"><button onclick="document.getElementById('detail').style.display='none'" style="background:#333">← Back</button><div id="detailContent"></div></div>
 <div id="viewer" onclick="this.style.display='none'"><img id="viewerImg" src=""></div>
-
-<div id="notifPanel">
-<button onclick="document.getElementById('notifPanel').style.display='none'" style="background:#333">← Back</button>
-<h2 style="margin-top:10px">🔔 Notifications</h2>
-<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-<div><b>New App Alerts</b><br><small style="color:var(--muted)">Notify me when admin adds an app</small></div>
-<div class="toggle on" id="notifToggle" onclick="toggleNotifSetting()"></div>
-</div>
-<div class="card theme-card"><div><b>🎨 Appearance</b><br><small style="color:var(--muted)">Dark / Light</small></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div>
-<div style="display:flex;gap:8px"><button onclick="markAllRead()" style="background:#333">Mark All Read</button><button onclick="clearNotifs()" style="background:#ff3b30">Clear All</button></div>
-<div id="notifList"></div>
-</div>
-
-<div id="catPage">
-<button onclick="document.getElementById('catPage').style.display='none'" style="background:#333">← Back</button>
-<h2 id="catPageTitle" style="margin-top:10px">🏆 Top Charts</h2>
-<p id="catPageSub" style="font-size:12px;color:var(--muted)"></p>
-<div class="sort-row">
-<span class="sort-btn active" onclick="setCatSort('top',this)">🏆 Top Rated</span>
-<span class="sort-btn" onclick="setCatSort('new',this)">🆕 Newest</span>
-<span class="sort-btn" onclick="setCatSort('review',this)">💬 Most Reviewed</span>
-<span class="sort-btn" onclick="setCatSort('name',this)">🔤 A-Z</span>
-</div>
-<div id="catPageCats" style="display:flex;gap:8px;overflow-x:auto;padding:8px 0"></div>
-<div id="catPageList"></div>
-<div id="catPageGrid" class="cat-grid"></div>
-</div>
-
-<div id="userPanel">
-<h2>👤 GHOST STORE Account</h2>
-<p style="font-size:12px;color:var(--muted)">Sign in to download apps</p>
-<div class="card theme-card"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span><span class="theme-opt" onclick="setTheme('auto')">🔄 Auto</span></div></div>
-<div id="userLoginBox" class="card">
-<h3>Login / Create Account</h3>
-<input id="userEmail" placeholder="Your Email">
-<input id="userPass" type="password" placeholder="Your Password">
-<button onclick="userLogin()">Login / Sign Up</button>
-<p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">First time? Just enter email + password and tap Login — account will be created automatically.</p>
-<button onclick="closeUser()" style="background:#333">Close</button>
-<button onclick="openAdmin()" style="background:#7b2dff">I'm Admin →</button>
-</div>
-<div id="userDash" class="card" style="display:none">
-<h3>Welcome!</h3><p id="userInfo"></p>
-<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px"><span>🔔 Notifications</span><span id="userNotifState" style="font-size:12px;color:#00c853">ON</span></div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">💬 Your Reviews:</p>
-<div id="userReviews"></div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">⭐ Your Ratings:</p>
-<div id="userRatings"></div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">❤️ Your Favorites:</p>
-<div id="userFavs"></div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">Your Recent Searches:</p>
-<div id="userRecent"></div>
-<p style="font-size:13px;color:var(--muted);margin-top:12px">📥 Download History:</p>
-<div id="userDownloads"></div>
-<button onclick="userLogout()" style="background:#ff3b30">Logout</button>
-<button onclick="closeUser()" style="background:#333">Close</button>
-</div>
-</div>
-
-<div id="adminPanel">
-<h2>👻 GHOST STORE Admin</h2>
-<p style="font-size:12px;color:var(--muted)">Owner only • ghostotis348@gmail.com</p>
-<div class="card theme-card"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div>
-<div id="loginBox" class="card">
-<h3>Admin Login</h3>
-<input id="adminEmail" placeholder="Admin Email">
-<input id="adminPass" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Login as Admin</button>
-<button onclick="closeAdmin()" style="background:#333">Close</button>
-</div>
-<div id="dash" style="display:none">
-<div class="card"><h3>Dashboard</h3><p id="stats"></p><p id="userStats"></p><p id="totalDownloadsStat"></p><p id="totalFavsStat"></p><p id="totalRatingsStat"></p><p id="totalReviewsStat"></p></div>
-<div class="card">
-<h3>+ Add New App</h3>
-<input id="aName" placeholder="App Name">
-<select id="aCat"><option>Social</option><option>Games</option><option>Video</option><option>Music</option><option>Tools</option><option>Editing</option><option>Finance</option><option>Communication</option><option>Education</option><option>Children</option></select>
-<input id="aDesc" placeholder="Description">
-<input id="aIcon" placeholder="Icon Image URL">
-<label style="font-size:12px;color:var(--muted)">⭐ Admin Rating (You set this when posting - 1 to 5)</label>
-<input id="aRating" placeholder="Admin Rating e.g 4.5" type="number" min="1" max="5" step="0.1">
-<input id="aSize" placeholder="Size e.g 201 MB">
-<input id="aLink" placeholder="Google Drive Link - Paste Drive Sharing Link Here">
-<label style="font-size:12px;color:var(--muted)">📸 Screenshots (Paste image links - up to 4, optional)</label>
-<input id="aShot1" placeholder="Screenshot 1 - Image URL">
-<input id="aShot2" placeholder="Screenshot 2 - Image URL">
-<input id="aShot3" placeholder="Screenshot 3 - Image URL">
-<input id="aShot4" placeholder="Screenshot 4 - Image URL">
-<label style="font-size:12px;color:var(--muted)">🔔 Notification Message (Users will see this)</label>
-<input id="aNotifMsg" placeholder="e.g 🔥 NEW! CapCut Pro is here! Download now! (Leave empty = auto message)">
-<label style="font-size:12px"><input type="checkbox" id="aNotify" checked style="width:auto"> Send notification to all users</label>
-<select id="aSection"><option value="suggested">Suggested for you</option><option value="recommended">Recommended for you</option></select>
-<button onclick="addApp()">Publish App + Notify Users 🔔</button>
-</div>
-<div class="card"><h3>📢 Send Custom Notification</h3><input id="customNotifTitle" placeholder="Title e.g 🎉 Christmas Sale!"><input id="customNotifMsg" placeholder="Message e.g All apps free today!"><button onclick="sendCustomNotif()">Send to All Users 📢</button></div>
-<div id="adminList"></div>
-<div class="card"><h3>💬 All Reviews - Admin Can Delete</h3><div id="adminReviews"></div></div>
-<button onclick="logout()" style="background:#ff3b30">Logout</button>
-<button onclick="closeAdmin()" style="background:#333">Close</button>
-</div>
-</div>
+<div id="notifPanel"><button onclick="document.getElementById('notifPanel').style.display='none'" style="background:#333">← Back</button><h2 style="margin-top:10px">🔔 Notifications</h2><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>New App Alerts</b><br><small style="color:var(--muted)">Notify me when admin adds an app</small></div><div class="toggle on" id="notifToggle" onclick="toggleNotifSetting()"></div></div><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div><div style="display:flex;gap:8px"><button onclick="markAllRead()" style="background:#333">Mark All Read</button><button onclick="clearNotifs()" style="background:#ff3b30">Clear All</button></div><div id="notifList"></div></div>
+<div id="catPage"><button onclick="document.getElementById('catPage').style.display='none'" style="background:#333">← Back</button><h2 id="catPageTitle" style="margin-top:10px">🏆 Top Charts</h2><p id="catPageSub" style="font-size:12px;color:var(--muted)"></p><div class="sort-row"><span class="sort-btn active" onclick="setCatSort('top',this)">🏆 Top Rated</span><span class="sort-btn" onclick="setCatSort('new',this)">🆕 Newest</span><span class="sort-btn" onclick="setCatSort('review',this)">💬 Most Reviewed</span><span class="sort-btn" onclick="setCatSort('name',this)">🔤 A-Z</span></div><div id="catPageCats" style="display:flex;gap:8px;overflow-x:auto;padding:8px 0"></div><div id="catPageList"></div><div id="catPageGrid" class="cat-grid"></div></div>
+<div id="userPanel"><h2>👤 GHOST STORE Account</h2><p style="font-size:12px;color:var(--muted)">Sign in to download apps</p><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span><span class="theme-opt" onclick="setTheme('auto')">🔄 Auto</span></div></div><div id="userLoginBox" class="card"><h3>Login / Create Account</h3><input id="userEmail" placeholder="Your Email"><input id="userPass" type="password" placeholder="Your Password"><button onclick="userLogin()">Login / Sign Up</button><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">First time? Just enter email + password and tap Login — account will be created automatically.</p><button onclick="closeUser()" style="background:#333">Close</button><button onclick="openAdmin()" style="background:#7b2dff">I'm Admin →</button></div><div id="userDash" class="card" style="display:none"><h3>Welcome!</h3><p id="userInfo"></p><div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px"><span>🔔 Notifications</span><span id="userNotifState" style="font-size:12px;color:#00c853">ON</span></div><p style="font-size:13px;color:var(--muted);margin-top:12px">💬 Your Reviews:</p><div id="userReviews"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">⭐ Your Ratings:</p><div id="userRatings"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">❤️ Your Favorites:</p><div id="userFavs"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">Your Recent Searches:</p><div id="userRecent"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">📥 Download History:</p><div id="userDownloads"></div><button onclick="userLogout()" style="background:#ff3b30">Logout</button><button onclick="closeUser()" style="background:#333">Close</button></div></div>
+<div id="adminPanel"><h2>👻 GHOST STORE Admin</h2><p style="font-size:12px;color:var(--muted)">Owner only • ghostotis348@gmail.com</p><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div><div id="loginBox" class="card"><h3>Admin Login</h3><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><button onclick="closeAdmin()" style="background:#333">Close</button></div><div id="dash" style="display:none"><div class="card"><h3>Dashboard</h3><p id="stats"></p><p id="userStats"></p><p id="totalDownloadsStat"></p><p id="totalFavsStat"></p><p id="totalRatingsStat"></p><p id="totalReviewsStat"></p></div><div class="card"><h3>+ Add New App</h3><input id="aName" placeholder="App Name"><select id="aCat"><option>Social</option><option>Games</option><option>Video</option><option>Music</option><option>Tools</option><option>Editing</option><option>Finance</option><option>Communication</option><option>Education</option><option>Children</option></select><input id="aDesc" placeholder="Description"><input id="aIcon" placeholder="Icon Image URL"><label style="font-size:12px;color:var(--muted)">⭐ Admin Rating (1 to 5)</label><input id="aRating" placeholder="Admin Rating e.g 4.5" type="number" min="1" max="5" step="0.1"><input id="aSize" placeholder="Size e.g 201 MB"><input id="aLink" placeholder="Google Drive Link"><label style="font-size:12px;color:var(--muted)">📸 Screenshots (up to 4)</label><input id="aShot1" placeholder="Screenshot 1 - Image URL"><input id="aShot2" placeholder="Screenshot 2 - Image URL"><input id="aShot3" placeholder="Screenshot 3 - Image URL"><input id="aShot4" placeholder="Screenshot 4 - Image URL"><label style="font-size:12px;color:var(--muted)">🔔 Notification Message</label><input id="aNotifMsg" placeholder="e.g 🔥 NEW! CapCut Pro is here!"><label style="font-size:12px"><input type="checkbox" id="aNotify" checked style="width:auto"> Send notification to all users</label><select id="aSection"><option value="suggested">Suggested for you</option><option value="recommended">Recommended for you</option></select><button onclick="addApp()">Publish App + Notify Users 🔔</button></div><div class="card"><h3>📢 Send Custom Notification</h3><input id="customNotifTitle" placeholder="Title e.g 🎉 Christmas Sale!"><input id="customNotifMsg" placeholder="Message e.g All apps free today!"><button onclick="sendCustomNotif()">Send to All Users 📢</button></div><div id="adminList"></div><div class="card"><h3>💬 All Reviews - Admin Can Delete</h3><div id="adminReviews"></div></div><button onclick="logout()" style="background:#ff3b30">Logout</button><button onclick="closeAdmin()" style="background:#333">Close</button></div></div>
 
 <script>
-const ADMIN_EMAIL = "ghostotis348@gmail.com";
-const ADMIN_PASS = "Kampala256@";
+const ADMIN_EMAIL="ghostotis348@gmail.com";const ADMIN_PASS="Kampala256@";
 let categories=["All","Top charts","Games","Social","Video","Music","Tools","Editing","Finance","Communication","Education","Children","Categories"];
-let activeCat="All";
-let showOnlyFavs=false;
-let currentSort='new';
-let catPageSort='top';
-let catPageFilter='All';
-let lastToastApp=null;
+let activeCat="All",showOnlyFavs=false,currentSort='new',catPageSort='top',catPageFilter='All',lastToastApp=null;
 let apps=JSON.parse(localStorage.getItem('ghostApps')||'null')||[
-{name:"TikTok",cat:"Social",desc:"Short videos, trends and creators",rating:"4.4",size:"201 MB",icon:"https://via.placeholder.com/100/FF2D78/fff?text=T",link:"",section:"suggested",shots:["https://via.placeholder.com/300x550/FF2D78/fff?text=TikTok+Home","https://via.placeholder.com/300x550/000/fff?text=For+You","https://via.placeholder.com/300x550/7b2dff/fff?text=Create"]},
-{name:"WhatsApp Messenger",cat:"Communication",desc:"Chat, calls and groups",rating:"4.5",size:"72 MB",icon:"https://via.placeholder.com/100/25D366/fff?text=W",link:"",section:"suggested",shots:["https://via.placeholder.com/300x550/25D366/fff?text=Chats","https://via.placeholder.com/300x550/075E54/fff?text=Call"]},
+{name:"TikTok",cat:"Social",desc:"Short videos, trends and creators",rating:"4.4",size:"201 MB",icon:"https://via.placeholder.com/100/FF2D78/fff?text=T",link:"",section:"suggested",shots:["https://via.placeholder.com/300x550/FF2D78/fff?text=TikTok+Home","https://via.placeholder.com/300x550/000/fff?text=For+You"]},
+{name:"WhatsApp Messenger",cat:"Communication",desc:"Chat, calls and groups",rating:"4.5",size:"72 MB",icon:"https://via.placeholder.com/100/25D366/fff?text=W",link:"",section:"suggested",shots:["https://via.placeholder.com/300x550/25D366/fff?text=Chats"]},
 {name:"Facebook",cat:"Social",desc:"Connect with friends",rating:"4.2",size:"89 MB",icon:"https://via.placeholder.com/100/1877F2/fff?text=F",link:"",section:"recommended",shots:["https://via.placeholder.com/300x550/1877F2/fff?text=Feed"]},
 {name:"Telegram",cat:"Communication",desc:"Fast and secure messaging",rating:"4.3",size:"65 MB",icon:"https://via.placeholder.com/100/229ED9/fff?text=T",link:"",section:"recommended",shots:["https://via.placeholder.com/300x550/229ED9/fff?text=Chats"]},
-{name:"CapCut",cat:"Editing",desc:"Video editor",rating:"4.4",size:"280 MB",icon:"https://via.placeholder.com/100/000/fff?text=C",link:"",section:"recommended",shots:["https://via.placeholder.com/300x550/000/fff?text=Edit","https://via.placeholder.com/300x550/333/fff?text=Effects","https://via.placeholder.com/300x550/555/fff?text=Export"]},
+{name:"CapCut",cat:"Editing",desc:"Video editor",rating:"4.4",size:"280 MB",icon:"https://via.placeholder.com/100/000/fff?text=C",link:"",section:"recommended",shots:["https://via.placeholder.com/300x550/000/fff?text=Edit","https://via.placeholder.com/300x550/333/fff?text=Effects"]},
 {name:"Spotify",cat:"Music",desc:"Music and podcasts",rating:"4.6",size:"95 MB",icon:"https://via.placeholder.com/100/1DB954/fff?text=S",link:"",section:"recommended",shots:["https://via.placeholder.com/300x550/1DB954/fff?text=Music"]},
 {name:"Subway Surfers",cat:"Games",desc:"Endless runner game",rating:"4.5",size:"150 MB",icon:"https://via.placeholder.com/100/FF9800/fff?text=SS",link:"",section:"suggested",shots:["https://via.placeholder.com/300x550/FF9800/fff?text=Game"]},
 ];
-let catMeta={
-"Social":{emoji:"💬",color:"#1877F2",desc:"Chat & connect"},
-"Games":{emoji:"🎮",color:"#FF9800",desc:"Play & fun"},
-"Video":{emoji:"🎬",color:"#FF2D78",desc:"Watch & create"},
-"Music":{emoji:"🎵",color:"#1DB954",desc:"Songs & podcasts"},
-"Tools":{emoji:"🛠️",color:"#607D8B",desc:"Useful tools"},
-"Editing":{emoji:"✂️",color:"#7b2dff",desc:"Edit photos & videos"},
-"Finance":{emoji:"💰",color:"#00c853",desc:"Money & banking"},
-"Communication":{emoji:"📞",color:"#229ED9",desc:"Calls & messages"},
-"Education":{emoji:"📚",color:"#FFC107",desc:"Learn & study"},
-"Children":{emoji:"🧒",color:"#FF6B6B",desc:"Safe for kids"},
-};
-// THEME - DARK / LIGHT
-function getTheme(){ return localStorage.getItem('ghostTheme') || 'dark'; }
-function applyTheme(){
-  let t = getTheme();
-  let isLight = false;
-  if(t==='light') isLight=true;
-  if(t==='auto'){ isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches; }
-  if(t==='dark') isLight=false;
-  document.body.classList.toggle('light', isLight);
-  let btn=document.getElementById('themeBtn');
-  if(btn) btn.innerText = isLight ? '☀️' : '🌙';
-  document.querySelectorAll('.theme-opt').forEach(el=>{
-    let txt=el.innerText;
-    let isActive=false;
-    if(t==='dark' && txt.includes('Dark')) isActive=true;
-    if(t==='light' && txt.includes('Light')) isActive=true;
-    if(t==='auto' && txt.includes('Auto')) isActive=true;
-    el.classList.toggle('active', isActive);
-  });
-  let meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', isLight ? '#ffffff' : '#00c853');
-}
-function setTheme(mode){
-  localStorage.setItem('ghostTheme', mode);
-  applyTheme();
-}
-function toggleTheme(){
-  let cur=getTheme();
-  let next = cur==='dark' ? 'light' : 'dark';
-  setTheme(next);
-}
+let catMeta={"Social":{emoji:"💬",desc:"Chat & connect"},"Games":{emoji:"🎮",desc:"Play & fun"},"Video":{emoji:"🎬",desc:"Watch & create"},"Music":{emoji:"🎵",desc:"Songs & podcasts"},"Tools":{emoji:"🛠️",desc:"Useful tools"},"Editing":{emoji:"✂️",desc:"Edit photos & videos"},"Finance":{emoji:"💰",desc:"Money & banking"},"Communication":{emoji:"📞",desc:"Calls & messages"},"Education":{emoji:"📚",desc:"Learn & study"},"Children":{emoji:"🧒",desc:"Safe for kids"}};
 function save(){localStorage.setItem('ghostApps',JSON.stringify(apps))}
-function convertDrive(link){
-  if(!link) return "#";
-  let m = link.match(/\/d\/([^\/]+)/);
-  if(m){ return "https://drive.google.com/uc?export=download&id=" + m[1]; }
-  let m2 = link.match(/[?&]id=([^&]+)/);
-  if(m2){ return "https://drive.google.com/uc?export=download&id=" + m2[1]; }
-  return link;
-}
-function escapeHtml(s){ return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-// NOTIFICATIONS
-function notifEnabled(){ return localStorage.getItem('ghostNotifEnabled')!=='off'; }
-function getNotifs(){ try{return JSON.parse(localStorage.getItem('ghostNotifs')||'[]')}catch(e){return []} }
-function saveNotifs(list){ localStorage.setItem('ghostNotifs', JSON.stringify(list)); }
-function pushNotif(title, msg, icon, appName){
-  if(!notifEnabled()) return;
-  let list = getNotifs();
-  list.unshift({title:title, msg:msg, icon:icon||'https://via.placeholder.com/100/00C853/fff?text=GS', app:appName||'', date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), read:false, id:Date.now()});
-  list = list.slice(0,30);
-  saveNotifs(list);
-  renderNotifBadge();
-  showToast(title, msg, icon, appName);
-  if("Notification" in window && Notification.permission==="granted"){
-    try{ new Notification(title, {body:msg, icon:icon}); }catch(e){}
-  }
-}
-function showToast(title, msg, icon, appName){
-  lastToastApp = appName;
-  document.getElementById('toastImg').src = icon||'https://via.placeholder.com/100/00C853/fff?text=GS';
-  document.getElementById('toastTitle').innerText = title;
-  document.getElementById('toastSub').innerText = msg;
-  let t=document.getElementById('toast');
-  t.style.display='flex';
-  setTimeout(()=>{ t.style.display='none'; }, 6000);
-}
-function openNotifFromToast(){
-  document.getElementById('toast').style.display='none';
-  if(lastToastApp){
-    let idx = apps.findIndex(a=>a.name===lastToastApp);
-    if(idx>=0){ openDetail(idx); return; }
-  }
-  openNotif();
-}
-function renderNotifBadge(){
-  let unread = getNotifs().filter(n=>!n.read).length;
-  let el=document.getElementById('notifCount');
-  if(el){ if(unread>0){ el.style.display='inline'; el.innerText=unread>9?'9+':unread; } else { el.style.display='none'; } }
-  let toggle=document.getElementById('notifToggle');
-  if(toggle) toggle.className = 'toggle ' + (notifEnabled()?'on':'');
-  let userState=document.getElementById('userNotifState');
-  if(userState){ userState.innerText = notifEnabled()?'ON':'OFF'; userState.style.color = notifEnabled()?'#00c853':'#ff3b30'; }
-}
-function openNotif(){ document.getElementById('notifPanel').style.display='block'; renderNotifList(); }
-function renderNotifList(){
-  let list=getNotifs();
-  let box=document.getElementById('notifList');
-  if(!list.length){ box.innerHTML='<p style="text-align:center;color:var(--muted);padding:20px">No notifications yet.<br>When admin adds a new app, you will see it here 🔔</p>'; return; }
-  box.innerHTML = list.map(n=>{
-    let appIdx = apps.findIndex(a=>a.name===n.app);
-    let click = appIdx>=0 ? `onclick="openNotifApp('${escapeHtml(n.app)}',${n.id})"` : '';
-    return `<div class="card notif ${n.read?'':'unread'}" ${click} style="cursor:pointer"><div style="display:flex;gap:10px"><img src="${n.icon}" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><div style="flex:1"><b style="font-size:14px">${escapeHtml(n.title)} ${n.read?'':'<span style="color:#ff3b30">• NEW</span>'}</b><br><span style="font-size:13px;color:var(--muted)">${escapeHtml(n.msg)}</span><br><small style="color:var(--muted)">${n.date}</small></div><span>›</span></div></div>`;
-  }).join('');
-}
-function openNotifApp(appName, notifId){
-  let list=getNotifs();
-  let n=list.find(x=>x.id===notifId);
-  if(n) n.read=true;
-  saveNotifs(list); renderNotifBadge(); renderNotifList();
-  document.getElementById('notifPanel').style.display='none';
-  let idx=apps.findIndex(a=>a.name===appName);
-  if(idx>=0) openDetail(idx);
-}
-function markAllRead(){ let list=getNotifs().map(n=>{n.read=true;return n}); saveNotifs(list); renderNotifBadge(); renderNotifList(); }
-function clearNotifs(){ if(confirm('Clear all notifications?')){ saveNotifs([]); renderNotifBadge(); renderNotifList(); } }
-function toggleNotifSetting(){
-  let cur = notifEnabled() ? 'off' : 'on';
-  localStorage.setItem('ghostNotifEnabled', cur);
-  renderNotifBadge();
-  alert(cur==='on' ? 'Notifications ON 🔔' : 'Notifications OFF 🔕');
-}
-function enableNotif(){
-  localStorage.setItem('ghostNotifEnabled','on');
-  if("Notification" in window){ Notification.requestPermission().then(()=>{}); }
-  document.getElementById('notifPrompt').style.display='none';
-  localStorage.setItem('ghostNotifPromptShown','yes');
-  renderNotifBadge();
-  pushNotif('🔔 Notifications ON!','You will now get alerts when admin adds a new app!','https://via.placeholder.com/100/00C853/fff?text=GS','');
-}
-function dismissNotifPrompt(){ document.getElementById('notifPrompt').style.display='none'; localStorage.setItem('ghostNotifPromptShown','yes'); }
-function sendCustomNotif(){
-  let t=document.getElementById('customNotifTitle').value.trim();
-  let m=document.getElementById('customNotifMsg').value.trim();
-  if(!t||!m){ alert('Enter title + message'); return; }
-  pushNotif(t,m,'https://via.placeholder.com/100/00C853/fff?text=GS','');
-  document.getElementById('customNotifTitle').value=''; document.getElementById('customNotifMsg').value='';
-  alert('Notification sent to all users! 📢');
-}
-function checkNewAppsOnLoad(){
-  let unread = getNotifs().filter(n=>!n.read);
-  if(unread.length>0){ setTimeout(()=>{ showToast(unread[0].title, unread[0].msg, unread[0].icon, unread[0].app); }, 1200); }
-  if(!localStorage.getItem('ghostNotifPromptShown') && notifEnabled()){ setTimeout(()=>{ document.getElementById('notifPrompt').style.display='block'; }, 2000); }
-}
-// CATEGORIES + TOP CHARTS
-function sortApps(list, mode){
-  let arr=[...list];
-  if(mode==='top') arr.sort((a,b)=>getDisplayRating(b).avg - getDisplayRating(a).avg);
-  if(mode==='new') arr.reverse();
-  if(mode==='name') arr.sort((a,b)=>a.name.localeCompare(b.name));
-  if(mode==='most' || mode==='review') arr.sort((a,b)=>getReviews(b.name).length - getReviews(a.name).length);
-  return arr;
-}
-function getTopApps(count){ return sortApps(apps,'top').slice(0,count||5); }
-function renderTopCharts(){
-  let top = getTopApps(5);
-  document.getElementById('topList').innerHTML = top.map((a,idx)=>{
-    let realIdx = apps.indexOf(a);
-    let r = getDisplayRating(a);
-    return `<div class="app" onclick="openDetail(${realIdx})"><div class="rank">${idx+1}</div><img src="${a.icon}"><div class="app-info"><b>${a.name} ${idx===0?'<span class="top-badge">#1 TOP</span>':''}</b><p>${a.cat}</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${getReviews(a.name).length}</span></p></div><span>›</span></div>`;
-  }).join('');
-}
-function setSort(mode){
-  currentSort=mode;
-  document.querySelectorAll('.sort-row .sort-btn').forEach(b=>b.classList.remove('active'));
-  let map={new:'sortNew',top:'sortTop',name:'sortName',most:'sortMost'};
-  let el=document.getElementById(map[mode]);
-  if(el) el.classList.add('active');
-  render();
-}
-function openTopCharts(){
-  catPageFilter='All'; catPageSort='top';
-  document.getElementById('catPageTitle').innerText='🏆 Top Charts';
-  document.getElementById('catPageSub').innerText='Best rated apps in GHOST STORE - Updated live';
-  document.getElementById('catPage').style.display='block';
-  renderCatPage();
-}
-function openCatPage(){
-  catPageFilter='All';
-  document.getElementById('catPageTitle').innerText='📂 All Categories';
-  document.getElementById('catPageSub').innerText='Tap a category to browse apps';
-  document.getElementById('catPage').style.display='block';
-  renderCatPage();
-}
-function openCategory(cat){
-  catPageFilter=cat;
-  document.getElementById('catPageTitle').innerText=(catMeta[cat]?.emoji||'📂')+' '+cat;
-  document.getElementById('catPageSub').innerText=(catMeta[cat]?.desc||'')+' • '+apps.filter(a=>a.cat===cat).length+' apps';
-  document.getElementById('catPage').style.display='block';
-  renderCatPage();
-  activeCat=cat; renderCats();
-}
-function setCatSort(mode, el){
-  catPageSort=mode;
-  if(el){ document.querySelectorAll('#catPage .sort-row .sort-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
-  renderCatPage();
-}
-function setCatPageFilter(cat, el){ catPageFilter=cat; renderCatPage(); }
-function renderCatPage(){
-  let cats = ['All', ...Object.keys(catMeta)];
-  document.getElementById('catPageCats').innerHTML = cats.map(c=>`<span class="sort-btn ${catPageFilter===c?'active':''}" onclick="setCatPageFilter('${c}')">${catMeta[c]?.emoji||'📂'} ${c} (${c==='All'?apps.length:apps.filter(a=>a.cat===c).length})</span>`).join('');
-  if(catPageFilter==='All' && document.getElementById('catPageTitle').innerText.includes('Categories')){
-    document.getElementById('catPageGrid').innerHTML = Object.keys(catMeta).map(c=>{ let count=apps.filter(a=>a.cat===c).length; return `<div class="cat-card" onclick="openCategory('${c}')"><div style="font-size:32px">${catMeta[c].emoji}</div><b>${c}</b><p>${count} apps • ${catMeta[c].desc}</p></div>`; }).join('');
-    document.getElementById('catPageList').innerHTML='';
-    return;
-  }
-  document.getElementById('catPageGrid').innerHTML='';
-  let list = catPageFilter==='All' ? [...apps] : apps.filter(a=>a.cat===catPageFilter);
-  list = sortApps(list, catPageSort);
-  if(!list.length){ document.getElementById('catPageList').innerHTML='<p style="padding:20px;text-align:center;color:var(--muted)">No apps in this category yet.</p>'; return; }
-  document.getElementById('catPageList').innerHTML = list.map((a,idx)=>{
-    let realIdx=apps.indexOf(a);
-    let r=getDisplayRating(a);
-    let rank = catPageSort==='top' ? `<div class="rank">${idx+1}</div>` : '';
-    return `<div class="app" onclick="openDetail(${realIdx})">${rank}<img src="${a.icon}"><div class="app-info"><b>${a.name}</b><p>${a.cat} • ${a.size}</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${getReviews(a.name).length}</span> <span class="badge">📸 ${getShots(a).length}</span></p></div><span class="heart ${isFav(a.name)?'fav':''}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${isFav(a.name)?'❤️':'🤍'}</span></div>`;
-  }).join('');
-}
-function renderCatGridHome(){
-  document.getElementById('catGridHome').innerHTML = Object.keys(catMeta).map(c=>{ let count=apps.filter(a=>a.cat===c).length; return `<div class="cat-card" onclick="openCategory('${c}')"><div style="font-size:28px">${catMeta[c].emoji}</div><b>${c}</b><p>${count} apps</p></div>`; }).join('');
-}
-// SCREENSHOTS
-function getShots(app){
-  if(app.shots && app.shots.length) return app.shots;
-  return [`https://via.placeholder.com/300x550/222/fff?text=${encodeURIComponent(app.name)}+1`,`https://via.placeholder.com/300x550/333/fff?text=${encodeURIComponent(app.name)}+2`];
-}
-function openViewer(src){ document.getElementById('viewerImg').src=src; document.getElementById('viewer').style.display='flex'; }
-// REVIEWS
-function getReviews(appName){ try{return JSON.parse(localStorage.getItem('ghostReviews_'+appName)||'[]')}catch(e){return []} }
-function saveReviews(appName, list){ localStorage.setItem('ghostReviews_'+appName, JSON.stringify(list)); }
-function addReview(appIndex){
-  let app = apps[appIndex];
-  let cur = localStorage.getItem('ghostCurrentUser');
-  if(!cur){ alert('Please login first to write a review!'); openUser(); return; }
-  let textEl = document.getElementById('reviewText_'+appIndex);
-  let text = textEl.value.trim();
-  if(!text){ alert('Write something first!'); return; }
-  let list = getReviews(app.name);
-  let existing = list.findIndex(r=>r.user===cur);
-  let myStars = myRatingFor(app.name) || 5;
-  let newReview = {user:cur, text:text, stars:myStars, date:new Date().toLocaleDateString(), likes: existing>=0 ? list[existing].likes||[] : [], id: Date.now()};
-  if(existing>=0){ newReview.likes = list[existing].likes||[]; list[existing]=newReview; } else { list.unshift(newReview); }
-  saveReviews(app.name, list);
-  textEl.value='';
-  openDetail(appIndex); render();
-  alert('Review posted! 💬');
-}
-function deleteMyReview(appName, reviewId){
-  let cur = localStorage.getItem('ghostCurrentUser');
-  let list = getReviews(appName);
-  list = list.filter(r=> !(r.id===reviewId && (r.user===cur || cur===ADMIN_EMAIL)) );
-  saveReviews(appName, list);
-  let idx = apps.findIndex(a=>a.name===appName);
-  if(idx>=0) openDetail(idx);
-  render();
-}
-function adminDeleteReview(appName, reviewId){
-  if(!confirm('Delete this review?')) return;
-  let list = getReviews(appName).filter(r=>r.id!==reviewId);
-  saveReviews(appName, list);
-  renderAdmin(); render();
-  let idx = apps.findIndex(a=>a.name===appName);
-  if(idx>=0 && document.getElementById('detail').style.display==='block') openDetail(idx);
-}
-function likeReview(appName, reviewId){
-  let cur = localStorage.getItem('ghostCurrentUser');
-  if(!cur){ alert('Login to like!'); openUser(); return; }
-  let list = getReviews(appName);
-  let r = list.find(x=>x.id===reviewId);
-  if(!r) return;
-  if(!r.likes) r.likes=[];
-  if(r.likes.includes(cur)) r.likes = r.likes.filter(u=>u!==cur);
-  else r.likes.push(cur);
-  saveReviews(appName, list);
-  let idx = apps.findIndex(a=>a.name===appName);
-  if(idx>=0) openDetail(idx);
-}
-function renderReviewsHtml(appIndex){
-  let app = apps[appIndex];
-  let list = getReviews(app.name);
-  let cur = localStorage.getItem('ghostCurrentUser');
-  if(!list.length) return '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px">No reviews yet. Be the first to review! 💬</p>';
-  return list.map(r=>{
-    let liked = cur && r.likes && r.likes.includes(cur) ? 'liked' : '';
-    let canDelete = cur===r.user ? `<span onclick="deleteMyReview('${escapeHtml(app.name)}',${r.id})" style="color:#ff3b30;font-size:12px;cursor:pointer">Delete</span>` : '';
-    let name = r.user.split('@')[0];
-    let initial = name.charAt(0).toUpperCase();
-    return `<div class="review"><div class="review-top"><div style="display:flex;gap:8px;align-items:center"><div class="avatar">${initial}</div><div><b style="font-size:13px">${escapeHtml(name)}</b><br><small style="color:#FFC107">${'★'.repeat(r.stars||5)}${'☆'.repeat(5-(r.stars||5))}</small> <small style="color:var(--muted)">${r.date}</small></div></div>${canDelete}</div><p style="font-size:14px;margin:8px 0">${escapeHtml(r.text)}</p><button class="like-btn ${liked}" onclick="likeReview('${escapeHtml(app.name)}',${r.id})">👍 Helpful (${(r.likes||[]).length})</button></div>`;
-  }).join('');
-}
-function renderUserReviews(){
-  let cur = localStorage.getItem('ghostCurrentUser');
-  let box = document.getElementById('userReviews');
-  if(!box) return;
-  if(!cur){ box.innerHTML='Login to review'; return; }
-  let html='';
-  apps.forEach(a=>{ let list=getReviews(a.name); let mine=list.find(r=>r.user===cur); if(mine) html+=`<div style="background:var(--card2);padding:8px 10px;border-radius:10px;margin:4px 0;font-size:13px"><b>${a.name}</b> <span style="color:#FFC107">${'★'.repeat(mine.stars||5)}</span><br>${escapeHtml(mine.text)}<br><small style="color:var(--muted)">${mine.date} • 👍 ${(mine.likes||[]).length}</small></div>`; });
-  box.innerHTML = html || '<p style="font-size:12px;color:var(--muted)">You have not reviewed any app yet.</p>';
-}
-// RATINGS
-function getUserRatings(appName){ try{return JSON.parse(localStorage.getItem('ghostRatings_'+appName)||'{}')}catch(e){return {}} }
-function getDisplayRating(app){
-  let adminR = parseFloat(app.rating)||0;
-  let userR = getUserRatings(app.name);
-  let vals = Object.values(userR);
-  if(!vals.length) return {avg:adminR, count:0, stars:starString(adminR)};
-  let total = adminR + vals.reduce((a,b)=>a+b,0);
-  let count = 1 + vals.length;
-  let avg = total / count;
-  return {avg:avg, count:vals.length, stars:starString(avg)};
-}
-function starString(avg){ let s=''; for(let i=1;i<=5;i++){ s += i<=Math.round(avg) ? '★' : '☆'; } return s; }
-function myRatingFor(appName){ let cur = localStorage.getItem('ghostCurrentUser') || 'guest'; let all = getUserRatings(appName); return all[cur] || 0; }
-function rateApp(appIndex, stars){
-  let app = apps[appIndex];
-  let cur = localStorage.getItem('ghostCurrentUser');
-  if(!cur){ alert('Please login first to rate!'); openUser(); return; }
-  let all = getUserRatings(app.name);
-  all[cur]=stars;
-  localStorage.setItem('ghostRatings_'+app.name, JSON.stringify(all));
-  openDetail(appIndex); render();
-  alert('Thanks! You rated '+app.name+' '+stars+' stars ⭐');
-}
-function renderUserRatings(){
-  let cur = localStorage.getItem('ghostCurrentUser');
-  let box = document.getElementById('userRatings');
-  if(!box) return;
-  if(!cur){ box.innerHTML='Login to rate apps'; return; }
-  let html='';
-  apps.forEach(a=>{ let all=getUserRatings(a.name); if(all[cur]) html+=`<div style="display:flex;justify-content:space-between;background:var(--card2);padding:8px 10px;border-radius:10px;margin:4px 0;font-size:13px"><span>${a.name}</span><span style="color:#FFC107">${'★'.repeat(all[cur])}${'☆'.repeat(5-all[cur])} (${all[cur]})</span></div>`; });
-  box.innerHTML = html || '<p style="font-size:12px;color:var(--muted)">You have not rated any app yet.</p>';
-}
-// FAVORITES
-function getFavKey(){ let cur = localStorage.getItem('ghostCurrentUser') || 'guest'; return 'ghostFavs_' + cur; }
-function getFavs(){ try{return JSON.parse(localStorage.getItem(getFavKey())||'[]')}catch(e){return []} }
-function isFav(name){ return getFavs().includes(name); }
-function toggleFav(name, event){
-  if(event) event.stopPropagation();
-  let list = getFavs();
-  if(list.includes(name)){ list = list.filter(n=>n!==name); } else { list.unshift(name); }
-  localStorage.setItem(getFavKey(), JSON.stringify(list));
-  render(); renderFavs();
-  let idx = apps.findIndex(a=>a.name===name);
-  if(idx>=0 && document.getElementById('detail').style.display==='block'){ openDetail(idx); }
-}
-function renderFavs(){
-  let favs = getFavs();
-  let sec = document.getElementById('favSection');
-  let box = document.getElementById('favList');
-  let countEl = document.getElementById('favCount');
-  let userBox = document.getElementById('userFavs');
-  if(countEl){ if(favs.length>0){countEl.style.display='inline'; countEl.innerText=favs.length;} else {countEl.style.display='none';} }
-  if(!favs.length){ if(sec) sec.style.display='none'; if(userBox) userBox.innerHTML='<p style="font-size:12px;color:var(--muted)">No favorites yet. Tap ❤️ on any app.</p>'; return; }
-  let html = favs.map(name=>{ let a = apps.find(x=>x.name===name); if(!a) return ''; let idx = apps.indexOf(a); return `<div class="dl-item" onclick="openDetail(${idx})"><img src="${a.icon}"><div style="flex:1"><b style="font-size:14px">${a.name}</b><br><small style="color:var(--muted)">${a.cat} • ${a.size}</small></div><span class="heart fav" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">❤️</span></div>`; }).join('');
-  if(sec && !showOnlyFavs) sec.style.display='block';
-  if(box) box.innerHTML = html;
-  if(userBox) userBox.innerHTML = html;
-}
-function showFavorites(){ showOnlyFavs=true; document.getElementById('searchInput').value=''; render(); window.scrollTo(0,0); if(!getFavs().length) alert('No favorites yet. Tap ❤️ on any app to save it here.'); }
-function showAll(){ showOnlyFavs=false; render(); }
-// DOWNLOADS
-function getDownloadKey(){ let cur = localStorage.getItem('ghostCurrentUser') || 'guest'; return 'ghostDownloads_' + cur; }
-function getDownloads(){ try{return JSON.parse(localStorage.getItem(getDownloadKey())||'[]')}catch(e){return []} }
-function addToHistory(app){
-  let list = getDownloads();
-  list = list.filter(x=>x.name!==app.name);
-  list.unshift({name:app.name, icon:app.icon, size:app.size, cat:app.cat, link:app.link, date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
-  list = list.slice(0,20);
-  localStorage.setItem(getDownloadKey(), JSON.stringify(list));
-  let total = parseInt(localStorage.getItem('ghostTotalDownloads')||'0')+1;
-  localStorage.setItem('ghostTotalDownloads', total);
-  renderDownloads();
-}
-function renderDownloads(){
-  let list = getDownloads();
-  let sec = document.getElementById('downloadsSection');
-  let box = document.getElementById('downloadsList');
-  let userBox = document.getElementById('userDownloads');
-  if(!list.length){ if(sec) sec.style.display='none'; if(userBox) userBox.innerHTML='<p style="font-size:12px;color:var(--muted)">No downloads yet.</p>'; return; }
-  if(sec && !showOnlyFavs) sec.style.display='block';
-  let html = list.map((d,idx)=>{ let appIdx = apps.findIndex(a=>a.name===d.name); let btn = appIdx>=0 ? `<button onclick="startDownload(${appIdx})" style="width:auto;padding:8px 14px;margin:0">⬇️ Again</button>` : ''; return `<div class="dl-item"><img src="${d.icon}"><div style="flex:1"><b style="font-size:14px">${d.name}</b><br><small style="color:var(--muted)">${d.cat} • ${d.size} • ${d.date}</small></div>${btn}</div>`; }).join('');
-  if(box) box.innerHTML = html;
-  if(userBox) userBox.innerHTML = html;
-}
-function clearDownloads(){ if(confirm('Clear download history?')){ localStorage.removeItem(getDownloadKey()); renderDownloads(); } }
-function startDownload(index){
-  let a = apps[index];
-  if(!a.link){alert('Download link coming soon!');return}
-  addToHistory(a);
-  let url = convertDrive(a.link);
-  let link = document.createElement('a');
-  link.href = url; link.download = a.name + ".apk"; link.target = "_blank";
-  document.body.appendChild(link); link.click(); document.body.removeChild(link);
-  setTimeout(()=>{ window.open(url,'_blank'); }, 500);
-}
-function renderCats(){
-  document.getElementById('cats').innerHTML=categories.map(c=>{
-    let label = c;
-    if(c==='Top charts') label='🏆 Top Charts';
-    if(c==='Categories') label='📂 Categories';
-    if(c==='Children') label='🧒 Children';
-    return `<div class="pill ${activeCat===c?'active':''}" onclick="onCatClick('${c}')">${label}</div>`;
-  }).join('');
-}
-function onCatClick(c){
-  if(c==='Top charts'){ openTopCharts(); return; }
-  if(c==='Categories'){ openCatPage(); return; }
-  activeCat=c; render(); renderCats();
-  if(c!=='All'){ document.getElementById('browseTitleText').innerText = (catMeta[c]?.emoji||'')+' '+c+' Apps'; }
-  else { document.getElementById('browseTitleText').innerText='Browse Apps'; }
-}
-function appHTML(a,i){
-  let r = getDisplayRating(a);
-  let revCount = getReviews(a.name).length;
-  let fav = isFav(a.name) ? '❤️' : '🤍';
-  let favClass = isFav(a.name) ? 'fav' : '';
-  return `<div class="app"><div style="display:flex;gap:12px;flex:1;align-items:center" onclick="openDetail(${i})"><img src="${a.icon}"><div class="app-info"><b>${a.name}</b><p>${a.cat} • Lifestyle</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${revCount}</span> <span class="badge">📸 ${getShots(a).length}</span> <span class="badge">${a.size}</span></p></div></div><span class="heart ${favClass}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${fav}</span></div>`
-}
-function getRecentKey(){ let cur = localStorage.getItem('ghostCurrentUser') || 'guest'; return 'ghostRecent_' + cur; }
-function getRecent(){ try{return JSON.parse(localStorage.getItem(getRecentKey())||'[]')}catch(e){return []} }
-function saveSearch(){
-  let q = document.getElementById('searchInput').value.trim();
-  if(!q) return;
-  let list = getRecent().filter(x=>x.toLowerCase()!==q.toLowerCase());
-  list.unshift(q); list = list.slice(0,8);
-  localStorage.setItem(getRecentKey(), JSON.stringify(list));
-  localStorage.setItem('ghostLastSearch', q);
-  renderRecent();
-}
-function renderRecent(){
-  let list = getRecent();
-  let box = document.getElementById('recentBox');
-  if(!list.length){ box.innerHTML=''; } else { box.innerHTML = `<span style="background:transparent;border:none;color:var(--muted)">Recent:</span>` + list.map(s=>`<span onclick="applySearch('${s.replace(/'/g,"")}')">${s}</span>`).join('') + `<span onclick="clearRecent()" style="color:#ff3b30">Clear</span>`; }
-  let ur = document.getElementById('userRecent');
-  if(ur) ur.innerHTML = list.map(s=>`<span onclick="closeUser();applySearch('${s.replace(/'/g,"")}')" style="display:inline-block;background:var(--card2);padding:6px 10px;border-radius:15px;margin:3px;font-size:12px;cursor:pointer">${s}</span>`).join('') || 'No searches yet';
-}
-function applySearch(s){ document.getElementById('searchInput').value=s; localStorage.setItem('ghostLastSearch',s); showOnlyFavs=false; render(); }
-function clearRecent(){ localStorage.removeItem(getRecentKey()); renderRecent(); }
-function onSearch(){ showOnlyFavs=false; render(); }
-function render(){
-  let q=document.getElementById('searchInput').value.toLowerCase();
-  let f=apps.filter(a=>(activeCat==='All'||a.cat===activeCat)&&a.name.toLowerCase().includes(q));
-  f = sortApps(f, currentSort);
-  document.getElementById('browseCount').innerText = f.length+' apps';
-  if(showOnlyFavs){
-    let favs=getFavs();
-    f = f.filter(a=>favs.includes(a.name));
-    document.getElementById('list1').innerHTML = f.map(a=>appHTML(a,apps.indexOf(a))).join('') || '<p style="padding:10px 16px;color:var(--muted)">No favorites found. Tap ❤️ to add.</p>';
-    document.getElementById('list2').innerHTML='';
-    document.getElementById('favSection').style.display='none';
-    document.getElementById('downloadsSection').style.display='none';
-  } else {
-    document.getElementById('list1').innerHTML=f.filter(a=>a.section==='suggested').map(a=>appHTML(a,apps.indexOf(a))).join('');
-    document.getElementById('list2').innerHTML=f.filter(a=>a.section==='recommended').map(a=>appHTML(a,apps.indexOf(a))).join('');
-    if(activeCat!=='All' && !f.length){ document.getElementById('list1').innerHTML='<p style="padding:10px 16px;color:var(--muted)">No apps in this category yet.</p>'; }
-  }
-  renderTopCharts(); renderCatGridHome(); renderNotifBadge();
-  checkUserWelcome(); renderRecent(); renderDownloads(); renderFavs(); renderUserRatings(); renderUserReviews();
-}
-function openDetail(i){
+function convertDrive(l){if(!l)return"#";let m=l.match(/\/d\/([^\/]+)/);if(m)return"https://drive.google.com/uc?export=download&id="+m[1];let m2=l.match(/[?&]id=([^&]+)/);if(m2)return"https://drive.google.com/uc?export=download&id="+m2[1];return l}
+function escapeHtml(s){return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+// THEME
+function getTheme(){return localStorage.getItem('ghostTheme')||'dark'}
+function applyTheme(){let t=getTheme();let isLight=false;if(t==='light')isLight=true;if(t==='auto')isLight=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',isLight);let b=document.getElementById('themeBtn');if(b)b.innerText=isLight?'☀️':'🌙';document.querySelectorAll('.theme-opt').forEach(el=>{let txt=el.innerText;let act=false;if(t==='dark'&&txt.includes('Dark'))act=true;if(t==='light'&&txt.includes('Light'))act=true;if(t==='auto'&&txt.includes('Auto'))act=true;el.classList.toggle('active',act)})}
+function setTheme(m){localStorage.setItem('ghostTheme',m);applyTheme()}
+function toggleTheme(){setTheme(getTheme()==='dark'?'light':'dark')}
+// SHARE - NEW
+function shareApp(i){
   let a=apps[i];
-  let r=getDisplayRating(a);
-  let myR = myRatingFor(a.name);
-  let isDownloaded = getDownloads().some(d=>d.name===a.name);
-  let already = isDownloaded ? `<p style="font-size:12px;color:#00c853;text-align:center;margin-top:6px">✅ You downloaded this before</p>` : '';
-  let favActive = isFav(a.name) ? 'active' : '';
-  let favText = isFav(a.name) ? '❤️ Favorited - Tap to Remove' : '🤍 Add to Favorites';
-  let starHtml='';
-  for(let s=1;s<=5;s++){ starHtml+=`<span class="${s<=myR?'on':'off'}" onclick="rateApp(${i},${s})">★</span>`; }
-  let shots = getShots(a);
-  let shotsHtml = shots.map(s=>`<img src="${s}" onclick="openViewer('${s}')" onerror="this.style.display='none'">`).join('');
-  let btn = a.link ? `<button onclick="startDownload(${i})">⬇️ DOWNLOAD NOW - Auto Download</button><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Tap once — it will download straight to your phone 📱</p>${already}` : `<button onclick="alert('Download link coming soon!')">⬇️ DOWNLOAD NOW</button>`;
-  document.getElementById('detailContent').innerHTML=`<img src="${a.icon}" style="width:90px;height:90px;border-radius:20px"><h2 style="margin-top:10px">${a.name}</h2><p style="color:var(--muted)">${catMeta[a.cat]?.emoji||''} ${a.cat} • <span onclick="openCategory('${a.cat}')" style="color:#4da3ff;cursor:pointer">See more ${a.cat} →</span></p><p style="margin:12px 0">${a.desc}</p><p>★ ${r.avg.toFixed(1)} • ${a.size} • 💬 ${getReviews(a.name).length} reviews • 📸 ${shots.length} screenshots</p><p style="font-size:12px;color:var(--muted)">${r.stars} ${r.avg.toFixed(1)} / 5</p><div style="margin-top:14px"><h3>📸 Screenshots</h3><p style="font-size:12px;color:var(--muted)">Swipe → • Tap to zoom</p><div class="shots">${shotsHtml}</div></div><div class="rating-box"><h3>⭐ Rate this app</h3><p style="font-size:12px;color:var(--muted)">Tap a star - Your rating counts!</p><div class="stars">${starHtml}</div><p style="font-size:12px;color:var(--muted)">${myR? 'You rated: '+myR+' stars - Tap again to change' : 'You have not rated yet'}</p><p style="font-size:12px;color:var(--muted)">Admin set: ${a.rating} • ${r.count} user ratings • Average: ${r.avg.toFixed(1)}</p></div><button class="fav-btn ${favActive}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${favText}</button>${btn}<div style="margin-top:18px"><h3>💬 Reviews (${getReviews(a.name).length})</h3><textarea id="reviewText_${i}" placeholder="Write your review... What do you think about ${a.name}? Is it good? Fast? Any problem?" rows="3"></textarea><button onclick="addReview(${i})">Post Review 💬</button><p style="font-size:11px;color:var(--muted);text-align:center">Your rating stars will show with your review. You can edit your review by posting again.</p><div>${renderReviewsHtml(i)}</div></div>`;
-  document.getElementById('detail').style.display='block';
+  let text=`🔥 Check out ${a.name} on GHOST STORE!\n\n${a.desc}\n⭐ Rating: ${getDisplayRating(a).avg.toFixed(1)} • ${a.size} • ${a.cat}\n\nDownload FREE here:\n${location.href}`;
+  if(navigator.share){navigator.share({title:a.name+' - GHOST STORE',text:text,url:location.href}).catch(()=>{})}
+  else{let c=confirm('Share '+a.name+' on WhatsApp?\nOK = WhatsApp\nCancel = Copy Link');if(c)shareAppWhatsApp(i);else copyAppLink(i)}
 }
+function shareAppWhatsApp(i){let a=apps[i];let text=`🔥 Check out ${a.name} on GHOST STORE!\n${a.desc}\n⭐ ${getDisplayRating(a).avg.toFixed(1)} • ${a.size}\n\nDownload FREE:\n${location.href}`;window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank')}
+function copyAppLink(i){let link=location.href+'#'+encodeURIComponent(apps[i].name);if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>alert('Link copied! 📋 Send it to friends!'))}else{prompt('Copy this link:',link)}}
+function shareStore(){let text=`👻 GHOST STORE - Best Free Apps in Uganda!\nDownload TikTok, WhatsApp, CapCut & more FREE!\n\n${location.href}`;if(navigator.share){navigator.share({title:'GHOST STORE',text:text,url:location.href})}else{window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank')}}
+// NOTIFICATIONS
+function notifEnabled(){return localStorage.getItem('ghostNotifEnabled')!=='off'}
+function getNotifs(){try{return JSON.parse(localStorage.getItem('ghostNotifs')||'[]')}catch(e){return[]}}
+function saveNotifs(l){localStorage.setItem('ghostNotifs',JSON.stringify(l))}
+function pushNotif(title,msg,icon,appName){if(!notifEnabled())return;let list=getNotifs();list.unshift({title:title,msg:msg,icon:icon||'https://via.placeholder.com/100/00C853/fff?text=GS',app:appName||'',date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),read:false,id:Date.now()});list=list.slice(0,30);saveNotifs(list);renderNotifBadge();showToast(title,msg,icon,appName);if("Notification" in window&&Notification.permission==="granted"){try{new Notification(title,{body:msg,icon:icon})}catch(e){}}}
+function showToast(title,msg,icon,appName){lastToastApp=appName;document.getElementById('toastImg').src=icon||'https://via.placeholder.com/100/00C853/fff?text=GS';document.getElementById('toastTitle').innerText=title;document.getElementById('toastSub').innerText=msg;let t=document.getElementById('toast');t.style.display='flex';setTimeout(()=>{t.style.display='none'},6000)}
+function openNotifFromToast(){document.getElementById('toast').style.display='none';if(lastToastApp){let idx=apps.findIndex(a=>a.name===lastToastApp);if(idx>=0){openDetail(idx);return}}openNotif()}
+function renderNotifBadge(){let unread=getNotifs().filter(n=>!n.read).length;let el=document.getElementById('notifCount');if(el){if(unread>0){el.style.display='inline';el.innerText=unread>9?'9+':unread}else{el.style.display='none'}}let tg=document.getElementById('notifToggle');if(tg)tg.className='toggle '+(notifEnabled()?'on':'');let us=document.getElementById('userNotifState');if(us){us.innerText=notifEnabled()?'ON':'OFF';us.style.color=notifEnabled()?'#00c853':'#ff3b30'}}
+function openNotif(){document.getElementById('notifPanel').style.display='block';renderNotifList()}
+function renderNotifList(){let list=getNotifs();let box=document.getElementById('notifList');if(!list.length){box.innerHTML='<p style="text-align:center;color:var(--muted);padding:20px">No notifications yet.<br>When admin adds a new app, you will see it here 🔔</p>';return}box.innerHTML=list.map(n=>{let appIdx=apps.findIndex(a=>a.name===n.app);let click=appIdx>=0?`onclick="openNotifApp('${escapeHtml(n.app)}',${n.id})"`:'';return `<div class="card notif ${n.read?'':'unread'}" ${click} style="cursor:pointer"><div style="display:flex;gap:10px"><img src="${n.icon}" style="width:48px;height:48px;border-radius:10px;object-fit:cover"><div style="flex:1"><b style="font-size:14px">${escapeHtml(n.title)} ${n.read?'':'<span style="color:#ff3b30">• NEW</span>'}</b><br><span style="font-size:13px;color:var(--muted)">${escapeHtml(n.msg)}</span><br><small style="color:var(--muted)">${n.date}</small></div><span>›</span></div></div>`}).join('')}
+function openNotifApp(appName,notifId){let list=getNotifs();let n=list.find(x=>x.id===notifId);if(n)n.read=true;saveNotifs(list);renderNotifBadge();renderNotifList();document.getElementById('notifPanel').style.display='none';let idx=apps.findIndex(a=>a.name===appName);if(idx>=0)openDetail(idx)}
+function markAllRead(){let list=getNotifs().map(n=>{n.read=true;return n});saveNotifs(list);renderNotifBadge();renderNotifList()}
+function clearNotifs(){if(confirm('Clear all notifications?')){saveNotifs([]);renderNotifBadge();renderNotifList()}}
+function toggleNotifSetting(){let cur=notifEnabled()?'off':'on';localStorage.setItem('ghostNotifEnabled',cur);renderNotifBadge();alert(cur==='on'?'Notifications ON 🔔':'Notifications OFF 🔕')}
+function enableNotif(){localStorage.setItem('ghostNotifEnabled','on');if("Notification" in window){Notification.requestPermission().then(()=>{})}document.getElementById('notifPrompt').style.display='none';localStorage.setItem('ghostNotifPromptShown','yes');renderNotifBadge();pushNotif('🔔 Notifications ON!','You will now get alerts when admin adds a new app!','https://via.placeholder.com/100/00C853/fff?text=GS','')}
+function dismissNotifPrompt(){document.getElementById('notifPrompt').style.display='none';localStorage.setItem('ghostNotifPromptShown','yes')}
+function sendCustomNotif(){let t=document.getElementById('customNotifTitle').value.trim();let m=document.getElementById('customNotifMsg').value.trim();if(!t||!m){alert('Enter title + message');return}pushNotif(t,m,'https://via.placeholder.com/100/00C853/fff?text=GS','');document.getElementById('customNotifTitle').value='';document.getElementById('customNotifMsg').value='';alert('Notification sent! 📢')}
+function checkNewAppsOnLoad(){let unread=getNotifs().filter(n=>!n.read);if(unread.length>0){setTimeout(()=>{showToast(unread[0].title,unread[0].msg,unread[0].icon,unread[0].app)},1200)}if(!localStorage.getItem('ghostNotifPromptShown')&&notifEnabled()){setTimeout(()=>{document.getElementById('notifPrompt').style.display='block'},2000)}}
+// CATEGORIES
+function sortApps(list,mode){let arr=[...list];if(mode==='top')arr.sort((a,b)=>getDisplayRating(b).avg-getDisplayRating(a).avg);if(mode==='new')arr.reverse();if(mode==='name')arr.sort((a,b)=>a.name.localeCompare(b.name));if(mode==='most'||mode==='review')arr.sort((a,b)=>getReviews(b.name).length-getReviews(a.name).length);return arr}
+function getTopApps(c){return sortApps(apps,'top').slice(0,c||5)}
+function renderTopCharts(){let top=getTopApps(5);document.getElementById('topList').innerHTML=top.map((a,idx)=>{let ri=apps.indexOf(a);let r=getDisplayRating(a);return `<div class="app" onclick="openDetail(${ri})"><div class="rank">${idx+1}</div><img src="${a.icon}"><div class="app-info"><b>${a.name} ${idx===0?'<span class="top-badge">#1 TOP</span>':''}</b><p>${a.cat}</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${getReviews(a.name).length}</span></p></div><span>›</span></div>`}).join('')}
+function setSort(mode){currentSort=mode;document.querySelectorAll('.sort-row .sort-btn').forEach(b=>b.classList.remove('active'));let map={new:'sortNew',top:'sortTop',name:'sortName',most:'sortMost'};let el=document.getElementById(map[mode]);if(el)el.classList.add('active');render()}
+function openTopCharts(){catPageFilter='All';catPageSort='top';document.getElementById('catPageTitle').innerText='🏆 Top Charts';document.getElementById('catPageSub').innerText='Best rated apps - Updated live';document.getElementById('catPage').style.display='block';renderCatPage()}
+function openCatPage(){catPageFilter='All';document.getElementById('catPageTitle').innerText='📂 All Categories';document.getElementById('catPageSub').innerText='Tap a category to browse apps';document.getElementById('catPage').style.display='block';renderCatPage()}
+function openCategory(cat){catPageFilter=cat;document.getElementById('catPageTitle').innerText=(catMeta[cat]?.emoji||'📂')+' '+cat;document.getElementById('catPageSub').innerText=(catMeta[cat]?.desc||'')+' • '+apps.filter(a=>a.cat===cat).length+' apps';document.getElementById('catPage').style.display='block';renderCatPage();activeCat=cat;renderCats()}
+function setCatSort(mode,el){catPageSort=mode;if(el){document.querySelectorAll('#catPage .sort-row .sort-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}renderCatPage()}
+function setCatPageFilter(cat){catPageFilter=cat;renderCatPage()}
+function renderCatPage(){let cats=['All',...Object.keys(catMeta)];document.getElementById('catPageCats').innerHTML=cats.map(c=>`<span class="sort-btn ${catPageFilter===c?'active':''}" onclick="setCatPageFilter('${c}')">${catMeta[c]?.emoji||'📂'} ${c} (${c==='All'?apps.length:apps.filter(a=>a.cat===c).length})</span>`).join('');if(catPageFilter==='All'&&document.getElementById('catPageTitle').innerText.includes('Categories')){document.getElementById('catPageGrid').innerHTML=Object.keys(catMeta).map(c=>{let count=apps.filter(a=>a.cat===c).length;return `<div class="cat-card" onclick="openCategory('${c}')"><div style="font-size:32px">${catMeta[c].emoji}</div><b>${c}</b><p>${count} apps • ${catMeta[c].desc}</p></div>`}).join('');document.getElementById('catPageList').innerHTML='';return}document.getElementById('catPageGrid').innerHTML='';let list=catPageFilter==='All'?[...apps]:apps.filter(a=>a.cat===catPageFilter);list=sortApps(list,catPageSort);if(!list.length){document.getElementById('catPageList').innerHTML='<p style="padding:20px;text-align:center;color:var(--muted)">No apps in this category yet.</p>';return}document.getElementById('catPageList').innerHTML=list.map((a,idx)=>{let ri=apps.indexOf(a);let r=getDisplayRating(a);let rank=catPageSort==='top'?`<div class="rank">${idx+1}</div>`:'';return `<div class="app" onclick="openDetail(${ri})">${rank}<img src="${a.icon}"><div class="app-info"><b>${a.name}</b><p>${a.cat} • ${a.size}</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${getReviews(a.name).length}</span> <span class="badge">📸 ${getShots(a).length}</span></p></div><span class="heart ${isFav(a.name)?'fav':''}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${isFav(a.name)?'❤️':'🤍'}</span></div>`}).join('')}
+function renderCatGridHome(){document.getElementById('catGridHome').innerHTML=Object.keys(catMeta).map(c=>{let count=apps.filter(a=>a.cat===c).length;return `<div class="cat-card" onclick="openCategory('${c}')"><div style="font-size:28px">${catMeta[c].emoji}</div><b>${c}</b><p>${count} apps</p></div>`}).join('')}
+function getShots(app){if(app.shots&&app.shots.length)return app.shots;return [`https://via.placeholder.com/300x550/222/fff?text=${encodeURIComponent(app.name)}+1`,`https://via.placeholder.com/300x550/333/fff?text=${encodeURIComponent(app.name)}+2`]}
+function openViewer(src){document.getElementById('viewerImg').src=src;document.getElementById('viewer').style.display='flex'}
+function getReviews(n){try{return JSON.parse(localStorage.getItem('ghostReviews_'+n)||'[]')}catch(e){return[]}}
+function saveReviews(n,l){localStorage.setItem('ghostReviews_'+n,JSON.stringify(l))}
+function addReview(idx){let app=apps[idx];let cur=localStorage.getItem('ghostCurrentUser');if(!cur){alert('Please login first!');openUser();return}let el=document.getElementById('reviewText_'+idx);let text=el.value.trim();if(!text){alert('Write something first!');return}let list=getReviews(app.name);let ex=list.findIndex(r=>r.user===cur);let myStars=myRatingFor(app.name)||5;let nr={user:cur,text:text,stars:myStars,date:new Date().toLocaleDateString(),likes:ex>=0?list[ex].likes||[]:[],id:Date.now()};if(ex>=0){nr.likes=list[ex].likes||[];list[ex]=nr}else{list.unshift(nr)}saveReviews(app.name,list);el.value='';openDetail(idx);render();alert('Review posted! 💬')}
+function deleteMyReview(appName,rid){let cur=localStorage.getItem('ghostCurrentUser');let list=getReviews(appName).filter(r=>!(r.id===rid&&(r.user===cur||cur===ADMIN_EMAIL)));saveReviews(appName,list);let idx=apps.findIndex(a=>a.name===appName);if(idx>=0)openDetail(idx);render()}
+function adminDeleteReview(appName,rid){if(!confirm('Delete this review?'))return;let list=getReviews(appName).filter(r=>r.id!==rid);saveReviews(appName,list);renderAdmin();render();let idx=apps.findIndex(a=>a.name===appName);if(idx>=0&&document.getElementById('detail').style.display==='block')openDetail(idx)}
+function likeReview(appName,rid){let cur=localStorage.getItem('ghostCurrentUser');if(!cur){alert('Login to like!');openUser();return}let list=getReviews(appName);let r=list.find(x=>x.id===rid);if(!r)return;if(!r.likes)r.likes=[];if(r.likes.includes(cur))r.likes=r.likes.filter(u=>u!==cur);else r.likes.push(cur);saveReviews(appName,list);let idx=apps.findIndex(a=>a.name===appName);if(idx>=0)openDetail(idx)}
+function renderReviewsHtml(idx){let app=apps[idx];let list=getReviews(app.name);let cur=localStorage.getItem('ghostCurrentUser');if(!list.length)return '<p style="font-size:13px;color:var(--muted);text-align:center;padding:10px">No reviews yet. Be the first! 💬</p>';return list.map(r=>{let liked=cur&&r.likes&&r.likes.includes(cur)?'liked':'';let del=cur===r.user?`<span onclick="deleteMyReview('${escapeHtml(app.name)}',${r.id})" style="color:#ff3b30;font-size:12px;cursor:pointer">Delete</span>`:'';let name=r.user.split('@')[0];return `<div class="review"><div class="review-top"><div style="display:flex;gap:8px;align-items:center"><div class="avatar">${name.charAt(0).toUpperCase()}</div><div><b style="font-size:13px">${escapeHtml(name)}</b><br><small style="color:#FFC107">${'★'.repeat(r.stars||5)}${'☆'.repeat(5-(r.stars||5))}</small> <small style="color:var(--muted)">${r.date}</small></div></div>${del}</div><p style="font-size:14px;margin:8px 0">${escapeHtml(r.text)}</p><button class="like-btn ${liked}" onclick="likeReview('${escapeHtml(app.name)}',${r.id})">👍 Helpful (${(r.likes||[]).length})</button></div>`}).join('')}
+function renderUserReviews(){let cur=localStorage.getItem('ghostCurrentUser');let box=document.getElementById('userReviews');if(!box)return;if(!cur){box.innerHTML='Login to review';return}let html='';apps.forEach(a=>{let list=getReviews(a.name);let mine=list.find(r=>r.user===cur);if(mine)html+=`<div style="background:var(--card2);padding:8px 10px;border-radius:10px;margin:4px 0;font-size:13px"><b>${a.name}</b> <span style="color:#FFC107">${'★'.repeat(mine.stars||5)}</span><br>${escapeHtml(mine.text)}<br><small style="color:var(--muted)">${mine.date} • 👍 ${(mine.likes||[]).length}</small></div>`});box.innerHTML=html||'<p style="font-size:12px;color:var(--muted)">No reviews yet.</p>'}
+function getUserRatings(n){try{return JSON.parse(localStorage.getItem('ghostRatings_'+n)||'{}')}catch(e){return{}}}
+function getDisplayRating(app){let adminR=parseFloat(app.rating)||0;let vals=Object.values(getUserRatings(app.name));if(!vals.length)return{avg:adminR,count:0,stars:starString(adminR)};let total=adminR+vals.reduce((a,b)=>a+b,0);let count=1+vals.length;let avg=total/count;return{avg:avg,count:vals.length,stars:starString(avg)}}
+function starString(avg){let s='';for(let i=1;i<=5;i++){s+=i<=Math.round(avg)?'★':'☆'}return s}
+function myRatingFor(n){let cur=localStorage.getItem('ghostCurrentUser')||'guest';return getUserRatings(n)[cur]||0}
+function rateApp(idx,stars){let app=apps[idx];let cur=localStorage.getItem('ghostCurrentUser');if(!cur){alert('Please login first to rate!');openUser();return}let all=getUserRatings(app.name);all[cur]=stars;localStorage.setItem('ghostRatings_'+app.name,JSON.stringify(all));openDetail(idx);render();alert('Thanks! You rated '+app.name+' '+stars+' stars ⭐')}
+function renderUserRatings(){let cur=localStorage.getItem('ghostCurrentUser');let box=document.getElementById('userRatings');if(!box)return;if(!cur){box.innerHTML='Login to rate apps';return}let html='';apps.forEach(a=>{let all=getUserRatings(a.name);if(all[cur])html+=`<div style="display:flex;justify-content:space-between;background:var(--card2);padding:8px 10px;border-radius:10px;margin:4px 0;font-size:13px"><span>${a.name}</span><span style="color:#FFC107">${'★'.repeat(all[cur])}${'☆'.repeat(5-all[cur])} (${all[cur]})</span></div>`});box.innerHTML=html||'<p style="font-size:12px;color:var(--muted)">No ratings yet.</p>'}
+function getFavKey(){let cur=localStorage.getItem('ghostCurrentUser')||'guest';return 'ghostFavs_'+cur}
+function getFavs(){try{return JSON.parse(localStorage.getItem(getFavKey())||'[]')}catch(e){return[]}}
+function isFav(n){return getFavs().includes(n)}
+function toggleFav(name,event){if(event)event.stopPropagation();let list=getFavs();if(list.includes(name))list=list.filter(n=>n!==name);else list.unshift(name);localStorage.setItem(getFavKey(),JSON.stringify(list));render();renderFavs();let idx=apps.findIndex(a=>a.name===name);if(idx>=0&&document.getElementById('detail').style.display==='block')openDetail(idx)}
+function renderFavs(){let favs=getFavs();let sec=document.getElementById('favSection');let box=document.getElementById('favList');let ce=document.getElementById('favCount');let ub=document.getElementById('userFavs');if(ce){if(favs.length>0){ce.style.display='inline';ce.innerText=favs.length}else{ce.style.display='none'}}if(!favs.length){if(sec)sec.style.display='none';if(ub)ub.innerHTML='<p style="font-size:12px;color:var(--muted)">No favorites yet.</p>';return}let html=favs.map(name=>{let a=apps.find(x=>x.name===name);if(!a)return'';let idx=apps.indexOf(a);return `<div class="dl-item" onclick="openDetail(${idx})"><img src="${a.icon}"><div style="flex:1"><b style="font-size:14px">${a.name}</b><br><small style="color:var(--muted)">${a.cat} • ${a.size}</small></div><span class="heart fav" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">❤️</span></div>`}).join('');if(sec&&!showOnlyFavs)sec.style.display='block';if(box)box.innerHTML=html;if(ub)ub.innerHTML=html}
+function showFavorites(){showOnlyFavs=true;document.getElementById('searchInput').value='';render();window.scrollTo(0,0);if(!getFavs().length)alert('No favorites yet. Tap ❤️ on any app.')}
+function showAll(){showOnlyFavs=false;render()}
+function getDownloadKey(){let cur=localStorage.getItem('ghostCurrentUser')||'guest';return 'ghostDownloads_'+cur}
+function getDownloads(){try{return JSON.parse(localStorage.getItem(getDownloadKey())||'[]')}catch(e){return[]}}
+function addToHistory(app){let list=getDownloads().filter(x=>x.name!==app.name);list.unshift({name:app.name,icon:app.icon,size:app.size,cat:app.cat,link:app.link,date:new Date().toLocaleDateString()+' '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});list=list.slice(0,20);localStorage.setItem(getDownloadKey(),JSON.stringify(list));let total=parseInt(localStorage.getItem('ghostTotalDownloads')||'0')+1;localStorage.setItem('ghostTotalDownloads',total);renderDownloads()}
+function renderDownloads(){let list=getDownloads();let sec=document.getElementById('downloadsSection');let box=document.getElementById('downloadsList');let ub=document.getElementById('userDownloads');if(!list.length){if(sec)sec.style.display='none';if(ub)ub.innerHTML='<p style="font-size:12px;color:var(--muted)">No downloads yet.</p>';return}if(sec&&!showOnlyFavs)sec.style.display='block';let html=list.map(d=>{let ai=apps.findIndex(a=>a.name===d.name);let btn=ai>=0?`<button onclick="startDownload(${ai})" style="width:auto;padding:8px 14px;margin:0">⬇️ Again</button>`:'';return `<div class="dl-item"><img src="${d.icon}"><div style="flex:1"><b style="font-size:14px">${d.name}</b><br><small style="color:var(--muted)">${d.cat} • ${d.size} • ${d.date}</small></div>${btn}</div>`}).join('');if(box)box.innerHTML=html;if(ub)ub.innerHTML=html}
+function clearDownloads(){if(confirm('Clear download history?')){localStorage.removeItem(getDownloadKey());renderDownloads()}}
+function startDownload(idx){let a=apps[idx];if(!a.link){alert('Download link coming soon!');return}addToHistory(a);let url=convertDrive(a.link);let link=document.createElement('a');link.href=url;link.download=a.name+".apk";link.target="_blank";document.body.appendChild(link);link.click();document.body.removeChild(link);setTimeout(()=>{window.open(url,'_blank')},500)}
+function renderCats(){document.getElementById('cats').innerHTML=categories.map(c=>{let label=c;if(c==='Top charts')label='🏆 Top Charts';if(c==='Categories')label='📂 Categories';if(c==='Children')label='🧒 Children';return `<div class="pill ${activeCat===c?'active':''}" onclick="onCatClick('${c}')">${label}</div>`}).join('')}
+function onCatClick(c){if(c==='Top charts'){openTopCharts();return}if(c==='Categories'){openCatPage();return}activeCat=c;render();renderCats();document.getElementById('browseTitleText').innerText=c!=='All'?(catMeta[c]?.emoji||'')+' '+c+' Apps':'Browse Apps'}
+function appHTML(a,i){let r=getDisplayRating(a);let rev=getReviews(a.name).length;let fav=isFav(a.name)?'❤️':'🤍';let fc=isFav(a.name)?'fav':'';return `<div class="app"><div style="display:flex;gap:12px;flex:1;align-items:center" onclick="openDetail(${i})"><img src="${a.icon}"><div class="app-info"><b>${a.name}</b><p>${a.cat} • Lifestyle</p><p><span class="badge">★ ${r.avg.toFixed(1)}</span> <span class="badge">💬 ${rev}</span> <span class="badge">📸 ${getShots(a).length}</span> <span class="badge">${a.size}</span></p></div></div><span class="heart ${fc}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${fav}</span><span onclick="shareApp(${i});event.stopPropagation()" style="font-size:18px;padding:6px;cursor:pointer">📤</span></div>`}
+function getRecentKey(){let cur=localStorage.getItem('ghostCurrentUser')||'guest';return 'ghostRecent_'+cur}
+function getRecent(){try{return JSON.parse(localStorage.getItem(getRecentKey())||'[]')}catch(e){return[]}}
+function saveSearch(){let q=document.getElementById('searchInput').value.trim();if(!q)return;let list=getRecent().filter(x=>x.toLowerCase()!==q.toLowerCase());list.unshift(q);list=list.slice(0,8);localStorage.setItem(getRecentKey(),JSON.stringify(list));localStorage.setItem('ghostLastSearch',q);renderRecent()}
+function renderRecent(){let list=getRecent();let box=document.getElementById('recentBox');if(!list.length){box.innerHTML=''}else{box.innerHTML=`<span style="background:transparent;border:none;color:var(--muted)">Recent:</span>`+list.map(s=>`<span onclick="applySearch('${s.replace(/'/g,"")}')">${s}</span>`).join('')+`<span onclick="clearRecent()" style="color:#ff3b30">Clear</span>`}let ur=document.getElementById('userRecent');if(ur)ur.innerHTML=list.map(s=>`<span onclick="closeUser();applySearch('${s.replace(/'/g,"")}')" style="display:inline-block;background:var(--card2);padding:6px 10px;border-radius:15px;margin:3px;font-size:12px;cursor:pointer">${s}</span>`).join('')||'No searches yet'}
+function applySearch(s){document.getElementById('searchInput').value=s;localStorage.setItem('ghostLastSearch',s);showOnlyFavs=false;render()}
+function clearRecent(){localStorage.removeItem(getRecentKey());renderRecent()}
+function onSearch(){showOnlyFavs=false;render()}
+function render(){let q=document.getElementById('searchInput').value.toLowerCase();let f=apps.filter(a=>(activeCat==='All'||a.cat===activeCat)&&a.name.toLowerCase().includes(q));f=sortApps(f,currentSort);document.getElementById('browseCount').innerText=f.length+' apps';if(showOnlyFavs){let favs=getFavs();f=f.filter(a=>favs.includes(a.name));document.getElementById('list1').innerHTML=f.map(a=>appHTML(a,apps.indexOf(a))).join('')||'<p style="padding:10px 16px;color:var(--muted)">No favorites found.</p>';document.getElementById('list2').innerHTML='';document.getElementById('favSection').style.display='none';document.getElementById('downloadsSection').style.display='none'}else{document.getElementById('list1').innerHTML=f.filter(a=>a.section==='suggested').map(a=>appHTML(a,apps.indexOf(a))).join('');document.getElementById('list2').innerHTML=f.filter(a=>a.section==='recommended').map(a=>appHTML(a,apps.indexOf(a))).join('');if(activeCat!=='All'&&!f.length)document.getElementById('list1').innerHTML='<p style="padding:10px 16px;color:var(--muted)">No apps in this category yet.</p>'}renderTopCharts();renderCatGridHome();renderNotifBadge();checkUserWelcome();renderRecent();renderDownloads();renderFavs();renderUserRatings();renderUserReviews()}
+function openDetail(i){let a=apps[i];let r=getDisplayRating(a);let myR=myRatingFor(a.name);let isDl=getDownloads().some(d=>d.name===a.name);let already=isDl?`<p style="font-size:12px;color:#00c853;text-align:center;margin-top:6px">✅ You downloaded this before</p>`:'';let favActive=isFav(a.name)?'active':'';let favText=isFav(a.name)?'❤️ Favorited':'🤍 Add to Favorites';let starHtml='';for(let s=1;s<=5;s++){starHtml+=`<span class="${s<=myR?'on':'off'}" onclick="rateApp(${i},${s})">★</span>`}let shots=getShots(a);let shotsHtml=shots.map(s=>`<img src="${s}" onclick="openViewer('${s}')" onerror="this.style.display='none'">`).join('');let btn=a.link?`<button onclick="startDownload(${i})">⬇️ DOWNLOAD NOW</button><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Tap once — it will download straight to your phone 📱</p>${already}`:`<button onclick="alert('Download link coming soon!')">⬇️ DOWNLOAD NOW</button>`;document.getElementById('detailContent').innerHTML=`<img src="${a.icon}" style="width:90px;height:90px;border-radius:20px"><h2 style="margin-top:10px">${a.name}</h2><p style="color:var(--muted)">${catMeta[a.cat]?.emoji||''} ${a.cat} • <span onclick="openCategory('${a.cat}')" style="color:#4da3ff;cursor:pointer">See more ${a.cat} →</span></p><p style="margin:12px 0">${a.desc}</p><p>★ ${r.avg.toFixed(1)} • ${a.size} • 💬 ${getReviews(a.name).length} reviews • 📸 ${shots.length} screenshots</p><div style="margin-top:14px"><h3>📸 Screenshots</h3><p style="font-size:12px;color:var(--muted)">Swipe → • Tap to zoom</p><div class="shots">${shotsHtml}</div></div><div class="rating-box"><h3>⭐ Rate this app</h3><div class="stars">${starHtml}</div><p style="font-size:12px;color:var(--muted)">${myR?'You rated: '+myR+' stars':'You have not rated yet'}</p><p style="font-size:12px;color:var(--muted)">Admin: ${a.rating} • ${r.count} user ratings • Avg: ${r.avg.toFixed(1)}</p></div><button class="fav-btn ${favActive}" onclick="toggleFav('${a.name.replace(/'/g,"")}',event)">${favText}</button><div class="share-row"><button onclick="shareApp(${i})" style="background:#25D366">📤 Share App</button><button onclick="shareAppWhatsApp(${i})" style="background:#075E54">💬 WhatsApp</button><button onclick="copyAppLink(${i})" style="background:#333">🔗 Copy Link</button></div>${btn}<div style="margin-top:18px"><h3>💬 Reviews (${getReviews(a.name).length})</h3><textarea id="reviewText_${i}" placeholder="Write your review..." rows="3"></textarea><button onclick="addReview(${i})">Post Review 💬</button><div>${renderReviewsHtml(i)}</div></div>`;document.getElementById('detail').style.display='block'}
 function getUsers(){return JSON.parse(localStorage.getItem('ghostUsers')||'{}')}
-function openUser(){
-  let cur = localStorage.getItem('ghostCurrentUser');
-  document.getElementById('userPanel').style.display='block';
-  if(cur){
-    document.getElementById('userLoginBox').style.display='none';
-    document.getElementById('userDash').style.display='block';
-    document.getElementById('userInfo').innerText = "Logged in as: " + cur;
-    renderRecent(); renderDownloads(); renderFavs(); renderUserRatings(); renderUserReviews(); renderNotifBadge();
-  } else {
-    document.getElementById('userLoginBox').style.display='block';
-    document.getElementById('userDash').style.display='none';
-  }
-}
+function openUser(){let cur=localStorage.getItem('ghostCurrentUser');document.getElementById('userPanel').style.display='block';if(cur){document.getElementById('userLoginBox').style.display='none';document.getElementById('userDash').style.display='block';document.getElementById('userInfo').innerText="Logged in as: "+cur;renderRecent();renderDownloads();renderFavs();renderUserRatings();renderUserReviews();renderNotifBadge()}else{document.getElementById('userLoginBox').style.display='block';document.getElementById('userDash').style.display='none'}}
 function closeUser(){document.getElementById('userPanel').style.display='none'}
-function userLogin(){
-  let e=document.getElementById('userEmail').value.trim().toLowerCase();
-  let p=document.getElementById('userPass').value;
-  if(!e || !e.includes('@')){alert('Enter a valid email');return}
-  if(!p || p.length<4){alert('Password must be at least 4 characters');return}
-  if(e===ADMIN_EMAIL){alert('This is Admin email. Use Admin login.');return}
-  let users=getUsers();
-  if(users[e]){ if(users[e]!==p){alert('Wrong password for this email');return} alert('Welcome back!'); }
-  else { users[e]=p; localStorage.setItem('ghostUsers',JSON.stringify(users)); alert('Account created! Welcome to GHOST STORE'); }
-  localStorage.setItem('ghostCurrentUser',e);
-  closeUser(); checkUserWelcome(); render();
-}
-function userLogout(){localStorage.removeItem('ghostCurrentUser');document.getElementById('welcomeBox').style.display='none';alert('Logged out');closeUser(); render();}
-function checkUserWelcome(){
-  let cur=localStorage.getItem('ghostCurrentUser');
-  if(cur){document.getElementById('welcomeBox').style.display='flex';document.getElementById('welcomeText').innerText="Hi, "+cur.split('@')[0]}
-  else {document.getElementById('welcomeBox').style.display='none'}
-}
+function userLogin(){let e=document.getElementById('userEmail').value.trim().toLowerCase();let p=document.getElementById('userPass').value;if(!e||!e.includes('@')){alert('Enter valid email');return}if(!p||p.length<4){alert('Password must be at least 4 chars');return}if(e===ADMIN_EMAIL){alert('This is Admin email. Use Admin login.');return}let users=getUsers();if(users[e]){if(users[e]!==p){alert('Wrong password');return}alert('Welcome back!')}else{users[e]=p;localStorage.setItem('ghostUsers',JSON.stringify(users));alert('Account created! Welcome to GHOST STORE')}localStorage.setItem('ghostCurrentUser',e);closeUser();checkUserWelcome();render()}
+function userLogout(){localStorage.removeItem('ghostCurrentUser');document.getElementById('welcomeBox').style.display='none';alert('Logged out');closeUser();render()}
+function checkUserWelcome(){let cur=localStorage.getItem('ghostCurrentUser');if(cur){document.getElementById('welcomeBox').style.display='flex';document.getElementById('welcomeText').innerText="Hi, "+cur.split('@')[0]}else{document.getElementById('welcomeBox').style.display='none'}}
 function openAdmin(){document.getElementById('userPanel').style.display='none';document.getElementById('adminPanel').style.display='block';checkLogin()}
 function closeAdmin(){document.getElementById('adminPanel').style.display='none'}
 function checkLogin(){if(localStorage.getItem('ghostAdmin')==='yes'){document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';renderAdmin()}}
-function adminLogin(){
-  let e=document.getElementById('adminEmail').value.trim();
-  let p=document.getElementById('adminPass').value;
-  if(e!==ADMIN_EMAIL){alert('Wrong admin email');return}
-  if(p!==ADMIN_PASS){alert('Wrong admin password');return}
-  localStorage.setItem('ghostAdmin','yes');checkLogin();alert('Welcome Admin 👻');
-}
+function adminLogin(){let e=document.getElementById('adminEmail').value.trim();let p=document.getElementById('adminPass').value;if(e!==ADMIN_EMAIL){alert('Wrong admin email');return}if(p!==ADMIN_PASS){alert('Wrong admin password');return}localStorage.setItem('ghostAdmin','yes');checkLogin();alert('Welcome Admin 👻')}
 function logout(){localStorage.removeItem('ghostAdmin');location.reload()}
-function addApp(){
-  let ratingVal = document.getElementById('aRating').value || '4.5';
-  ratingVal = Math.max(1, Math.min(5, parseFloat(ratingVal))).toFixed(1);
-  let shots = [document.getElementById('aShot1').value.trim(),document.getElementById('aShot2').value.trim(),document.getElementById('aShot3').value.trim(),document.getElementById('aShot4').value.trim()].filter(s=>s!=='');
-  let a={name:document.getElementById('aName').value,cat:document.getElementById('aCat').value,desc:document.getElementById('aDesc').value,icon:document.getElementById('aIcon').value||'https://via.placeholder.com/100/00C853/fff?text=GS',rating:ratingVal,size:document.getElementById('aSize').value||'50 MB',link:document.getElementById('aLink').value||'',section:document.getElementById('aSection').value,shots:shots};
-  if(!a.name){alert('Enter app name');return}
-  apps.unshift(a);save();render();renderAdmin();
-  let shouldNotify = document.getElementById('aNotify').checked;
-  let customMsg = document.getElementById('aNotifMsg').value.trim();
-  if(shouldNotify){
-    let msg = customMsg || `🆕 ${a.name} is now available in GHOST STORE! ${a.cat} • ★ ${ratingVal} • ${a.size} - Tap to download!`;
-    pushNotif(`🆕 NEW APP: ${a.name}`, msg, a.icon, a.name);
-  }
-  alert('App Published + Notification Sent! 📢🔔');
-  document.getElementById('aShot1').value='';document.getElementById('aShot2').value='';document.getElementById('aShot3').value='';document.getElementById('aShot4').value='';document.getElementById('aNotifMsg').value='';
-}
-function renderAdmin(){
-  let users=getUsers();
-  document.getElementById('stats').innerText=`Total Apps: ${apps.length}`;
-  document.getElementById('userStats').innerText=`Total Users Signed Up: ${Object.keys(users).length}`;
-  document.getElementById('totalDownloadsStat').innerText=`Total Downloads (all users): ${localStorage.getItem('ghostTotalDownloads')||'0'}`;
-  let totalFavs = 0; for(let k in localStorage){ if(k.startsWith('ghostFavs_')){ try{totalFavs+=JSON.parse(localStorage[k]).length}catch(e){} } }
-  document.getElementById('totalFavsStat').innerText=`Total Favorites (all users): ${totalFavs}`;
-  let totalRatings=0; apps.forEach(a=>{ totalRatings+=Object.keys(getUserRatings(a.name)).length; });
-  document.getElementById('totalRatingsStat').innerText=`Total User Ratings: ${totalRatings}`;
-  let totalRev=0; apps.forEach(a=>{ totalRev+=getReviews(a.name).length; });
-  document.getElementById('totalReviewsStat').innerText=`Total Reviews: ${totalRev}`;
-  document.getElementById('adminList').innerHTML=apps.map((a,i)=>{
-    let r=getDisplayRating(a);
-    let shotsHtml = getShots(a).map(s=>`<img src="${s}" style="width:50px;height:90px;object-fit:cover;border-radius:8px;margin-right:4px" onerror="this.style.display='none'">`).join('');
-    return `<div class="card"><b>${a.name}</b> - ${a.cat}<br><small style="color:#FFC107">${r.stars} ${r.avg.toFixed(1)} • Admin: ${a.rating} • Users: ${r.count} ratings • 💬 ${getReviews(a.name).length} reviews • 📸 ${getShots(a).length} shots</small><br><div style="margin:6px 0">${shotsHtml}</div><small style="color:var(--muted)">${a.link?a.link:'No Drive link yet'}</small><br><button onclick="deleteApp(${i})" style="background:#ff3b30">Delete</button></div>`
-  }).join('');
-  let revHtml='';
-  apps.forEach(a=>{ getReviews(a.name).forEach(r=>{ revHtml+=`<div class="review"><b>${a.name}</b> - ${r.user} - ${'★'.repeat(r.stars||5)}<br>${escapeHtml(r.text)}<br><small>${r.date} • 👍 ${(r.likes||[]).length}</small><br><button onclick="adminDeleteReview('${escapeHtml(a.name)}',${r.id})" style="background:#ff3b30;padding:6px">Delete Review</button></div>`; }); });
-  document.getElementById('adminReviews').innerHTML = revHtml || 'No reviews yet';
-}
+function addApp(){let ratingVal=document.getElementById('aRating').value||'4.5';ratingVal=Math.max(1,Math.min(5,parseFloat(ratingVal))).toFixed(1);let shots=[document.getElementById('aShot1').value.trim(),document.getElementById('aShot2').value.trim(),document.getElementById('aShot3').value.trim(),document.getElementById('aShot4').value.trim()].filter(s=>s!=='');let a={name:document.getElementById('aName').value,cat:document.getElementById('aCat').value,desc:document.getElementById('aDesc').value,icon:document.getElementById('aIcon').value||'https://via.placeholder.com/100/00C853/fff?text=GS',rating:ratingVal,size:document.getElementById('aSize').value||'50 MB',link:document.getElementById('aLink').value||'',section:document.getElementById('aSection').value,shots:shots};if(!a.name){alert('Enter app name');return}apps.unshift(a);save();render();renderAdmin();let shouldNotify=document.getElementById('aNotify').checked;let customMsg=document.getElementById('aNotifMsg').value.trim();if(shouldNotify){let msg=customMsg||`🆕 ${a.name} is now available! ${a.cat} • ★ ${ratingVal} • ${a.size} - Tap to download!`;pushNotif(`🆕 NEW APP: ${a.name}`,msg,a.icon,a.name)}alert('App Published + Notification Sent! 📢🔔');document.getElementById('aShot1').value='';document.getElementById('aShot2').value='';document.getElementById('aShot3').value='';document.getElementById('aShot4').value='';document.getElementById('aNotifMsg').value=''}
+function renderAdmin(){let users=getUsers();document.getElementById('stats').innerText=`Total Apps: ${apps.length}`;document.getElementById('userStats').innerText=`Total Users: ${Object.keys(users).length}`;document.getElementById('totalDownloadsStat').innerText=`Total Downloads: ${localStorage.getItem('ghostTotalDownloads')||'0'}`;let totalFavs=0;for(let k in localStorage){if(k.startsWith('ghostFavs_')){try{totalFavs+=JSON.parse(localStorage[k]).length}catch(e){}}};document.getElementById('totalFavsStat').innerText=`Total Favorites: ${totalFavs}`;let totalRatings=0;apps.forEach(a=>{totalRatings+=Object.keys(getUserRatings(a.name)).length});document.getElementById('totalRatingsStat').innerText=`Total Ratings: ${totalRatings}`;let totalRev=0;apps.forEach(a=>{totalRev+=getReviews(a.name).length});document.getElementById('totalReviewsStat').innerText=`Total Reviews: ${totalRev}`;document.getElementById('adminList').innerHTML=apps.map((a,i)=>{let r=getDisplayRating(a);let shotsHtml=getShots(a).map(s=>`<img src="${s}" style="width:50px;height:90px;object-fit:cover;border-radius:8px;margin-right:4px" onerror="this.style.display='none'">`).join('');return `<div class="card"><b>${a.name}</b> - ${a.cat}<br><small style="color:#FFC107">${r.stars} ${r.avg.toFixed(1)} • 💬 ${getReviews(a.name).length} • 📸 ${getShots(a).length}</small><br><div style="margin:6px 0">${shotsHtml}</div><small style="color:var(--muted)">${a.link?a.link:'No Drive link yet'}</small><br><div style="display:flex;gap:8px"><button onclick="shareApp(${i})" style="background:#25D366">📤 Share</button><button onclick="deleteApp(${i})" style="background:#ff3b30">Delete</button></div></div>`}).join('');let revHtml='';apps.forEach(a=>{getReviews(a.name).forEach(r=>{revHtml+=`<div class="review"><b>${a.name}</b> - ${r.user} - ${'★'.repeat(r.stars||5)}<br>${escapeHtml(r.text)}<br><button onclick="adminDeleteReview('${escapeHtml(a.name)}',${r.id})" style="background:#ff3b30;padding:6px">Delete Review</button></div>`})});document.getElementById('adminReviews').innerHTML=revHtml||'No reviews yet'}
 function deleteApp(i){if(confirm('Delete this app?')){apps.splice(i,1);save();render();renderAdmin()}}
-// Init theme first
 applyTheme();
-let last = localStorage.getItem('ghostLastSearch');
-if(last){ document.getElementById('searchInput').value = last; }
-renderCats();render();
-checkNewAppsOnLoad();
-document.getElementById('searchInput').addEventListener('change', saveSearch);
-// Auto theme if user picks Auto - listen to system change
-if(window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ()=>{ if(getTheme()==='auto') applyTheme(); });
+let last=localStorage.getItem('ghostLastSearch');if(last)document.getElementById('searchInput').value=last;
+renderCats();render();checkNewAppsOnLoad();
+document.getElementById('searchInput').addEventListener('change',saveSearch);
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(getTheme()==='auto')applyTheme()});
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </html>
