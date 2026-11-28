@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GHOST STORE</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#00c853">
 <style>
 :root{--bg:#0f0f0f;--card:#1c1c1c;--card2:#262626;--text:#fff;--muted:#aaa;--border:#333;--header:#0f0f0f;--nav:#161616;--input:#262626;--badge:#222}
@@ -13,7 +15,7 @@ body.light{--bg:#f5f5f5;--card:#ffffff;--card2:#eeeeee;--text:#111;--muted:#666;
 body{background:var(--bg);color:var(--text);padding-bottom:80px;transition:.3s}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--header);z-index:10;border-bottom:1px solid var(--border)}
 .logo{display:flex;align-items:center;gap:8px}
-.gs{width:38px;height:38px;background:#00c853;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff}
+.gs{width:38px;height:38px;border-radius:50%;object-fit:cover}
 .logo b{font-size:18px}
 .icons{display:flex;gap:12px;font-size:20px;cursor:pointer;align-items:center}
 .theme-btn{width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--border)}
@@ -91,7 +93,7 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 <body>
 <div id="toast" onclick="openNotifFromToast()"><img id="toastImg" src=""><div style="flex:1"><b id="toastTitle" style="font-size:14px"></b><br><small id="toastSub" style="color:var(--muted)"></small></div><span>›</span></div>
 <header>
-<div class="logo"><div class="gs">GS</div><b>GHOST STORE</b></div>
+<div class="logo"><img src="icon-192.png" class="gs" alt="GS"><b>GHOST STORE</b></div>
 <div class="icons">
 <span class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</span>
 <span onclick="shareStore()" title="Share Store">📤</span>
@@ -99,14 +101,11 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 <span onclick="showFavorites()" style="position:relative">❤️<span id="favCount" style="position:absolute;top:-8px;right:-8px;background:#ff2d55;font-size:10px;padding:2px 5px;border-radius:10px;display:none">0</span></span>
 <span onclick="openUser()">👤</span></div>
 </header>
-
-<!-- INSTALL BANNER - NEW -->
 <div id="installBanner" class="install-banner" style="display:none">
 <div><b>⬇️ Install GHOST STORE</b><br><small>Get it on your Home Screen - Works offline!</small></div>
 <button onclick="installApp()">Install</button>
 </div>
 <button id="installBtn" onclick="installApp()" style="display:none;margin:10px 16px">⬇️ INSTALL GHOST STORE APP</button>
-
 <div id="welcomeBox" class="userTop" style="margin:10px 16px;display:none"><span>👋</span><span id="welcomeText"></span><button onclick="userLogout()" style="width:auto;padding:6px 12px;background:#ff3b30;margin:0">Logout</button></div>
 <div class="card" id="notifPrompt" style="margin:10px 16px;display:none">
 <b>🔔 Turn on Notifications?</b><p style="font-size:12px;color:var(--muted);margin:4px 0">Get alert when Admin adds a new app!</p>
@@ -132,9 +131,8 @@ button{width:100%;padding:13px;background:#00c853;border:none;border-radius:10px
 <div id="catPage"><button onclick="document.getElementById('catPage').style.display='none'" style="background:#333">← Back</button><h2 id="catPageTitle" style="margin-top:10px">🏆 Top Charts</h2><p id="catPageSub" style="font-size:12px;color:var(--muted)"></p><div class="sort-row"><span class="sort-btn active" onclick="setCatSort('top',this)">🏆 Top Rated</span><span class="sort-btn" onclick="setCatSort('new',this)">🆕 Newest</span><span class="sort-btn" onclick="setCatSort('review',this)">💬 Most Reviewed</span><span class="sort-btn" onclick="setCatSort('name',this)">🔤 A-Z</span></div><div id="catPageCats" style="display:flex;gap:8px;overflow-x:auto;padding:8px 0"></div><div id="catPageList"></div><div id="catPageGrid" class="cat-grid"></div></div>
 <div id="userPanel"><h2>👤 GHOST STORE Account</h2><p style="font-size:12px;color:var(--muted)">Sign in to download apps</p><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span><span class="theme-opt" onclick="setTheme('auto')">🔄 Auto</span></div></div><div id="userLoginBox" class="card"><h3>Login / Create Account</h3><input id="userEmail" placeholder="Your Email"><input id="userPass" type="password" placeholder="Your Password"><button onclick="userLogin()">Login / Sign Up</button><p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">First time? Just enter email + password and tap Login — account will be created automatically.</p><button onclick="closeUser()" style="background:#333">Close</button><button onclick="openAdmin()" style="background:#7b2dff">I'm Admin →</button></div><div id="userDash" class="card" style="display:none"><h3>Welcome!</h3><p id="userInfo"></p><div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px"><span>🔔 Notifications</span><span id="userNotifState" style="font-size:12px;color:#00c853">ON</span></div><p style="font-size:13px;color:var(--muted);margin-top:12px">💬 Your Reviews:</p><div id="userReviews"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">⭐ Your Ratings:</p><div id="userRatings"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">❤️ Your Favorites:</p><div id="userFavs"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">Your Recent Searches:</p><div id="userRecent"></div><p style="font-size:13px;color:var(--muted);margin-top:12px">📥 Download History:</p><div id="userDownloads"></div><button onclick="userLogout()" style="background:#ff3b30">Logout</button><button onclick="closeUser()" style="background:#333">Close</button></div></div>
 <div id="adminPanel"><h2>👻 GHOST STORE Admin</h2><p style="font-size:12px;color:var(--muted)">Owner only • 2 Admins</p><div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b>🎨 Appearance</b></div><div style="display:flex;gap:6px"><span class="theme-opt" onclick="setTheme('dark')">🌙 Dark</span><span class="theme-opt" onclick="setTheme('light')">☀️ Light</span></div></div><div id="loginBox" class="card"><h3>Admin Login</h3><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="adminLogin()">Login as Admin</button><button onclick="closeAdmin()" style="background:#333">Close</button></div><div id="dash" style="display:none"><div class="card"><h3>Dashboard</h3><p id="stats"></p><p id="userStats"></p><p id="totalDownloadsStat"></p><p id="totalFavsStat"></p><p id="totalRatingsStat"></p><p id="totalReviewsStat"></p></div><div class="card"><h3>+ Add New App</h3><input id="aName" placeholder="App Name"><select id="aCat"><option>Social</option><option>Games</option><option>Video</option><option>Music</option><option>Tools</option><option>Editing</option><option>Finance</option><option>Communication</option><option>Education</option><option>Children</option></select><input id="aDesc" placeholder="Description"><input id="aIcon" placeholder="Icon Image URL"><label style="font-size:12px;color:var(--muted)">⭐ Admin Rating (1 to 5)</label><input id="aRating" placeholder="Admin Rating e.g 4.5" type="number" min="1" max="5" step="0.1"><input id="aSize" placeholder="Size e.g 201 MB"><input id="aLink" placeholder="Google Drive Link"><label style="font-size:12px;color:var(--muted)">📸 Screenshots (up to 4)</label><input id="aShot1" placeholder="Screenshot 1 - Image URL"><input id="aShot2" placeholder="Screenshot 2 - Image URL"><input id="aShot3" placeholder="Screenshot 3 - Image URL"><input id="aShot4" placeholder="Screenshot 4 - Image URL"><label style="font-size:12px;color:var(--muted)">🔔 Notification Message</label><input id="aNotifMsg" placeholder="e.g 🔥 NEW! CapCut Pro is here!"><label style="font-size:12px"><input type="checkbox" id="aNotify" checked style="width:auto"> Send notification to all users</label><select id="aSection"><option value="suggested">Suggested for you</option><option value="recommended">Recommended for you</option></select><button onclick="addApp()">Publish App + Notify Users 🔔</button></div><div class="card"><h3>📢 Send Custom Notification</h3><input id="customNotifTitle" placeholder="Title e.g 🎉 Christmas Sale!"><input id="customNotifMsg" placeholder="Message e.g All apps free today!"><button onclick="sendCustomNotif()">Send to All Users 📢</button></div><div id="adminList"></div><div class="card"><h3>💬 All Reviews - Admin Can Delete</h3><div id="adminReviews"></div></div><button onclick="logout()" style="background:#ff3b30">Logout</button><button onclick="closeAdmin()" style="background:#333">Close</button></div></div>
-
 <script>
-// --- ADMINS ---
+// --- ADMINS - CHANGE THESE PASSWORDS AFTER PASTING ---
 const ADMINS=[
 {email:"ghostotis348@gmail.com",pass:"Kampala256@"},
 {email:"quraishmino927@gmail.com",pass:"1234qw@#"}
@@ -142,7 +140,6 @@ const ADMINS=[
 const ADMIN_EMAIL=ADMINS[0].email;
 function isAdminEmail(e){return ADMINS.some(a=>a.email===e.toLowerCase())}
 function checkAdminLogin(e,p){return ADMINS.some(a=>a.email===e.toLowerCase()&&a.pass===p)}
-// --- INSTALL APP - PWA ---
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;let b=document.getElementById('installBtn');if(b)b.style.display='block';let banner=document.getElementById('installBanner');if(banner)banner.style.display='flex';});
 window.addEventListener('appinstalled',()=>{let b=document.getElementById('installBtn');if(b)b.style.display='none';let banner=document.getElementById('installBanner');if(banner)banner.style.display='none';});
@@ -156,11 +153,9 @@ function installApp(){
       document.getElementById('installBanner').style.display='none';
     });
   } else {
-    // Show install button anyway after 2 seconds if Chrome hasn't fired yet
     alert('To install:\n\n1. Tap ⋮ (3 dots) in Chrome\n2. Tap "Add to Home Screen"\n3. Tap "Install"\n\nIf you dont see it, make sure you opened the https:// link in Chrome, not WhatsApp.');
   }
 }
-// Show install button after 3 sec even if prompt not fired - so user always sees it
 setTimeout(()=>{if(!window.matchMedia('(display-mode: standalone)').matches){let b=document.getElementById('installBtn');if(b)b.style.display='block';let banner=document.getElementById('installBanner');if(banner)banner.style.display='flex';}},3000);
 let categories=["All","Top charts","Games","Social","Video","Music","Tools","Editing","Finance","Communication","Education","Children","Categories"];
 let activeCat="All",showOnlyFavs=false,currentSort='new',catPageSort='top',catPageFilter='All',lastToastApp=null;
@@ -276,4 +271,4 @@ if(window.matchMedia)window.matchMedia('(prefers-color-scheme: light)').addEvent
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script>
 </body>
-  </html>
+</html>
